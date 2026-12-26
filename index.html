@@ -1,0 +1,1881 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f25"><link rel="icon" href="data:,"><title>Code Studio · Midnight</title>
+<style>
+
+:root{font-family:'DM Sans',sans-serif;color:#17362d;background:#f1f5f4;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:#dfeae6;color:#17362d;font-weight:600}button:hover{filter:brightness(.95)}button:disabled{opacity:.6;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #bf8420;outline-offset:3px}.primary{background:#173e32;color:white}.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}aside{background:#132f28;color:#f2f8f5;padding:36px 22px;position:sticky;top:0;height:100vh}.brand{font-weight:700;font-size:23px;letter-spacing:-1px}.brand span{color:#9bdbbb}aside p{color:#b4c9bf;font-size:14px;line-height:1.6}nav{display:grid;gap:9px;margin:40px 0}nav button{text-align:left;color:#d2e3db;background:transparent}nav button.active{background:#2a4d3f;color:white}.aside-note{margin-top:60px;border-top:1px solid #496456;padding-top:24px}main{padding:32px 4vw 70px;max-width:1400px;width:100%}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.eyebrow{font-size:14px;color:#637c70}.avatar{border-radius:50%;background:#d9e8df;padding:13px;font-weight:bold}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.6px;line-height:1.1;margin:12px 0 18px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:19px}p{line-height:1.75}.muted{color:#62786d}.card{background:white;border:1px solid #dde6e0;border-radius:16px;padding:23px}.stat strong{display:block;font-size:32px;margin:10px 0}.stat span{font-size:14px;color:#60786a}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:14px}.tag{background:#ecf3ee;color:#426a53;font-size:13px;padding:5px 10px;border-radius:6px;white-space:nowrap}.lesson-row{border-top:1px solid #e5ece8;padding:17px 0;display:flex;align-items:center;gap:16px}.day{background:#eaf3ed;border-radius:10px;width:49px;height:49px;display:grid;place-items:center;font-weight:700;flex-shrink:0}.grow{flex:1}.lesson-row h3{margin:0 0 5px}.lesson-row p{margin:0;font-size:14px}.progress{height:8px;background:#e4eee8;border-radius:6px;margin:16px 0;overflow:hidden}.progress div{height:100%;background:#3b8762}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142d25;color:#ddf5e7;padding:23px;border-radius:13px;line-height:1.8;font-family:'Space Mono',monospace;font-size:14px}textarea,input,select{padding:12px;border:1px solid #b4c9bc;border-radius:9px;background:white;color:#17362d}textarea{width:100%;min-height:140px;resize:vertical;line-height:1.6}.stack{display:grid;gap:18px}.check{display:flex;gap:10px;align-items:flex-start;margin:15px 0;line-height:1.6}.check input{margin-top:7px;accent-color:#28754d}.quiz{border-top:1px solid #dce8df;padding:15px 0}.option{display:block;padding:10px;border-radius:8px;margin:5px 0;background:#f4f7f5}.feedback{padding:12px;background:#edf5ef;border-radius:8px;line-height:1.6}.error{background:#fff1df;color:#7c4313}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.calday{padding:12px 3px;text-align:center;border:1px solid #e1e8e3;border-radius:9px;min-height:60px}.calday.attended{background:#d2ebdc;border-color:#83b595}.calday small{display:block;font-size:12px}.calhead{text-align:center;font-size:13px;padding:10px 0}.message{padding:16px;background:#eaf3ed;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}.message.user{background:#173e32;color:white;margin-left:25px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#163b2b;color:white;padding:14px 24px;border-radius:12px;z-index:5;box-shadow:0 8px 40px #0002}#toast:empty{display:none}.subtle{font-size:14px}.wide{width:100%}a{color:#226346}.hidden{display:none}@media(max-width:950px){.shell{grid-template-columns:1fr}aside{height:auto;position:static;padding:20px}nav{display:flex;margin:20px 0 0;overflow-x:auto;gap:4px}nav button{white-space:nowrap;padding:10px}.aside-note,aside>p{display:none}.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:1fr}main{padding:24px 5vw}.stats{grid-template-columns:repeat(2,1fr)}.row{flex-wrap:wrap}}@media(max-width:480px){.hero,.card{padding:20px}.stat{padding:16px}.lesson-row{flex-wrap:wrap}.lesson-row button{margin-left:65px}.calendar{gap:3px}.calday{padding:10px 0;font-size:14px}}
+:root{--ink:#18191c;--lime:#effb94;--panel:rgba(231,236,232,.82);font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:#a8b9ae}
+body{padding:clamp(12px,3vw,56px);background:radial-gradient(ellipse at 85% 5%,#c9d6c9,transparent 50%),radial-gradient(ellipse at 18% 100%,#8aab99,transparent 56%);min-height:100vh}
+.shell{grid-template-columns:76px minmax(0,1fr);max-width:1310px;margin:auto;padding:12px;border-radius:36px;background:#f8f9f8e6;backdrop-filter:blur(32px);border:1px solid #ffffffab;box-shadow:0 50px 60px -35px #1d3c2c88,inset 0 1px 2px white;min-height:calc(100vh - 6vw)}
+aside{display:flex;align-items:center;flex-direction:column;background:linear-gradient(160deg,#202124,#111214);height:calc(100vh - 6vw - 26px);min-height:520px;padding:14px 0;top:14px;border-radius:26px;z-index:3}
+.brand{padding:0;display:grid;place-items:center;background:white;color:white;border-radius:15px;width:43px;height:43px;box-shadow:inset 0 -4px 4px #aaa}
+.brand svg{background:#17181a;padding:6px;border-radius:50%;width:37px;height:37px;animation:spin 14s linear infinite}
+nav{margin:38px 0 0;gap:12px}nav button,.actions button,.tile{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+nav button{position:relative;color:#f7f8f7;padding:15px;background:transparent}
+nav button.active,nav button:hover{background:#454648;color:white}
+nav span{position:absolute;left:115%;padding:8px 14px;background:#17181a;color:white;border-radius:10px;opacity:0;visibility:hidden;white-space:nowrap;transition:.2s;pointer-events:none}
+nav button:is(:hover,:focus-visible) span{opacity:1;visibility:visible}
+.avatar{margin-top:auto;color:#101212;background:linear-gradient(135deg,#fff,var(--lime));border-radius:15px;font-size:14px}
+main{min-width:0;padding:13px 5px 4px 14px;max-width:none}
+header{margin:0 12px 20px}header .eyebrow{color:#4b5651;letter-spacing:.08em}body:has(.welcome) header{display:none}
+button,select{background:#ffffffd9;color:var(--ink);font-size:14px;border-radius:19px;padding:14px 18px;font-weight:500;transition:transform .27s,background .23s,box-shadow .23s}
+button:hover{filter:none;transform:translateY(-3px);box-shadow:0 10px 20px -12px #17241c65}
+button:active{transform:scale(.97)}
+button:focus-visible,select:focus-visible{outline:3px solid #598364}
+.primary,.message.user,#toast,pre{background:var(--ink);color:white}
+.primary:hover{background:#333538}
+.welcome{display:flex;align-items:flex-start;justify-content:space-between;margin:0 12px 32px 4px;gap:12px}
+h1{font-size:clamp(36px,3.85vw,60px);line-height:1.02;letter-spacing:-.065em;font-weight:500;margin:0 0 28px}
+.welcome h1{margin:0}
+.welcome h1 span{display:inline-grid;place-items:center;vertical-align:.1em;width:1.12em;height:.7em;background:white;border-radius:1em}
+.welcome h1 span:last-child{background:var(--lime)}
+.welcome h1 svg{width:.5em;height:.5em}
+.actions,.tabs,.line,.legend,.plot h2,.mentor button{display:flex;align-items:center;gap:10px}
+.board{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(216px,1fr);gap:10px}
+.maincol,.shortcuts{min-width:0;display:grid;gap:10px}
+.maincol{grid-template-rows:auto auto 1fr}
+.tabs{margin:0 0 12px;gap:5px}.maincol .tabs{margin:0;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+.tabs button{white-space:nowrap;flex:1;padding:15px 12px}
+.metrics,.twins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glass,.card,.mentor{border-radius:30px;background:var(--panel);border:1px solid #fff8;backdrop-filter:blur(20px);box-shadow:inset 0 1px 2px #fff7;min-width:0}
+.metric,.mentor{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:clamp(14px,1.4vw,24px);text-align:left;min-height:clamp(195px,16vw,242px);transform-style:preserve-3d;transition:transform .35s ease-out,box-shadow .3s}
+.metric:nth-child(2){background:var(--lime)}
+.metric:hover{background-image:radial-gradient(circle at var(--light),#fff8,transparent 70%)}
+.metric:hover,.mentor:hover{box-shadow:0 18px 32px -18px #20382670}
+.tile{width:38px;height:38px;background:#ffffffbc;border-radius:14px;flex-shrink:0}
+.line{font-size:15px;letter-spacing:-.025em}
+.big{font-size:clamp(40px,3.9vw,64px);letter-spacing:-.07em;line-height:1.1;transform:translateZ(17px)}
+.big small{font-size:14px;letter-spacing:0;color:#596259;font-weight:400}
+.meter{display:flex;height:46px;gap:3px}
+.meter i{flex:1;border:1px dashed #727c7266;border-radius:50px;background:linear-gradient(to top,#212220 var(--fill),transparent var(--fill))}
+.mentor{isolation:isolate;color:white;overflow:hidden;background:#0b1010}
+.portrait{position:absolute;inset:-4%;background:linear-gradient(90deg,#0c100fff 3%,#0c100fbe 29%,transparent 63%),radial-gradient(circle at 75% 40%,#4656bc,#080f25) center/cover;z-index:-1;animation:float 11s ease-in-out infinite alternate}
+.mentor strong{font-size:clamp(23px,2.15vw,32px);font-weight:400;line-height:1.01;letter-spacing:-.04em}
+.mentor button{justify-content:center;background:#fffc;backdrop-filter:blur(14px);padding:12px 6px;border-radius:35px}
+.mentor button:hover,.jump:hover,.twins button:hover{background:var(--lime)}
+.shortcuts{grid-template-rows:repeat(5,1fr)}
+.twins{grid-template-columns:1fr 1fr}
+.twins button,.jump{display:flex;flex-direction:column;gap:8px;padding:15px;align-items:center;justify-content:center}
+.twins button{padding:10px 4px}
+.jump{align-items:stretch;text-align:left;gap:5px;justify-content:space-between;padding:14px 18px}
+.jump strong{font-size:16px;letter-spacing:-.025em;font-weight:550}
+.jump small{font-size:13px;color:#59635c;line-height:1.3}
+.jump .row>svg{width:17px;transition:.3s}
+.jump:hover .row>svg{transform:translate(2px,-2px)}
+.plot{padding:20px 24px 40px;display:flex;flex-direction:column;gap:28px}
+.plot h2{font-size:23px;margin:0;font-weight:500}.plot select{padding:10px 15px;border:none;border-radius:12px}
+.legend{font-size:13px;gap:6px}.legend:before,.legend i{content:'';width:10px;height:10px;background:#191919;border-radius:50%}.legend i{background:var(--lime);box-shadow:0 0 0 1px #ccd582;margin-left:8px}
+.graph{position:relative;display:flex;justify-content:space-around;min-height:185px;flex:1;margin:0 0 0 23px;background:linear-gradient(#25362a12 1px,transparent 1px) 0 0/100% 20%;border-bottom:1px solid #25362a12}
+.scale{position:absolute;right:calc(100% + 8px);top:-10%;height:120%;display:grid;align-items:center;line-height:1;color:#68736b;font-size:13px}
+.column{position:relative;display:flex;align-items:end;justify-content:center;padding:0;width:12%;background:transparent}
+.column:hover{box-shadow:none;transform:none;background:#fff4}
+.column small{position:absolute;bottom:-25px;font-size:13px;white-space:nowrap}
+.bar{display:flex;align-items:end;background:linear-gradient(105deg,#2a2c2f,#121315);width:min(55%,36px);border-radius:40px;position:relative;transform-origin:bottom;animation:rise .65s var(--delay) backwards cubic-bezier(.17,.85,.25,1)}
+.bar:before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:9px;height:9px;background:white;border-radius:50%}
+.bar i{background:var(--lime);width:100%;border-radius:30px;z-index:1}
+.tip{position:absolute;z-index:2;top:0;background:#18191c;color:white;border-radius:15px;font-size:13px;opacity:0;white-space:nowrap;padding:7px;transition:.2s;pointer-events:none}
+.column:is(:hover,:focus-visible) .tip{opacity:1;transform:translateY(-14px)}
+#view{min-width:0}.card{padding:26px}.card h2{margin-top:0;font-weight:500}
+#view>*{animation:enter .45s ease-out backwards}
+.grid{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:14px}.stack{min-width:0;gap:14px}
+pre{font-family:Consolas,monospace;color:#f1fba8}
+.muted,.eyebrow{color:#536158}
+.lesson-row,.quiz{border-color:#ced7cf}
+.lesson-row .day,.calday.attended,.feedback,.check:has(:checked),.option:has(:checked){background:var(--lime)}
+.day,.calday,.message,.option{background:#ffffffba}
+.check,.option{border-radius:12px;padding:10px;transition:background .2s;cursor:pointer}
+input,textarea,select{max-width:100%;border-color:#d1dbd4;border-radius:16px;color:var(--ink);accent-color:#18191c}
+.error{background:#ffefd9}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+@keyframes rise{from{transform:scaleY(.01)}}
+@keyframes float{to{transform:scale(1.08) translateX(2%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){
+ body{padding:12px}.shell{grid-template-columns:62px minmax(0,1fr)}
+ .board{grid-template-columns:1fr}.shortcuts{grid-template-rows:auto;grid-template-columns:repeat(4,1fr)}.twins{display:none}
+}
+@media(max-width:950px){
+ .shell{display:block;min-height:96vh}
+ aside{flex-direction:row;min-height:0;height:auto;padding:8px 12px;top:4px;gap:12px}
+ nav{margin:0;gap:4px;display:flex;flex:1;justify-content:space-around}nav span{display:none}nav button{padding:12px}.avatar{margin:0}
+ main{padding:20px 0 0}.grid{grid-template-columns:1fr}.welcome{margin-bottom:22px}
+}
+@media(max-width:700px){
+ body{padding:5px}.shell{border-radius:24px;padding:7px}
+ .brand,.avatar{display:none}aside{padding:5px;position:sticky;border-radius:19px}
+ nav button{padding:9px 7px;border-radius:13px}nav svg{width:19px}
+ .welcome{flex-wrap:wrap;margin:0 5px 16px}.welcome h1{font-size:36px}
+ .actions button{padding:10px 14px}
+ .metrics,.shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .mentor{grid-column:1/-1;min-height:160px;align-items:start;padding:18px}
+ .mentor button{padding:10px 15px}.portrait{background-size:cover,230px;background-repeat:no-repeat;background-position:center,right 40%}
+ .metric{min-height:155px;padding:12px}.line{font-size:14px;gap:6px}.tile{width:30px;height:30px;border-radius:11px}
+ .meter{height:32px}.glass,.card,.mentor{border-radius:20px}
+ .plot{padding:14px 13px 42px;gap:22px}.plot .row{gap:8px}.legend{order:3;width:100%}
+ .column small{font-size:12px;white-space:normal;bottom:-33px}.bar{width:66%}
+ .graph{min-height:145px;margin-left:16px}.card{padding:17px}.jump{padding:14px}
+ .column:first-of-type .tip{left:0}.column:last-of-type .tip{right:0}
+ .lesson-row .grow{min-width:55%}.calday{border-radius:6px}.calday small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+
+@media(min-width:1101px) and (max-height:820px){body{padding:14px}.shell{min-height:calc(100vh - 28px)}aside{height:calc(100vh - 54px)}.welcome{margin-bottom:18px}.welcome h1{font-size:40px}.metric,.mentor{min-height:168px;padding:14px}.graph{min-height:145px}.plot{gap:15px;padding:14px 24px 36px}.jump{padding:10px 16px}.shortcuts .tile{width:30px;height:30px}.twins button{padding:6px}.meter{height:39px}} :root{--ink:#142141;--lime:#99f6eb;--panel:#ffffff59;--blue:#394ecb;color:var(--ink);background:#becff3}
+body{
+ background:radial-gradient(ellipse at 9% 73%,#96e6f2,transparent 48%),radial-gradient(ellipse at 92% 0,#8694f1,transparent 60%),linear-gradient(145deg,#d2dcff,#e4dcff 56%,#b5ecec);
+ background-attachment:fixed;isolation:isolate
+}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;width:45vw;aspect-ratio:1;border-radius:50%;top:-19vw;left:45%;background:radial-gradient(at 28% 24%,#ffffffdf,transparent 23%),radial-gradient(at 60% 48%,#7790ee,#a4d2ff 56%,#e7fbff 67%,#7f92fe);box-shadow:inset -40px -28px 80px #6547e16e,0 25px 90px #647ad44d;animation:drift 18s ease-in-out infinite alternate}
+body:after{width:38vw;left:-10%;top:49%;animation-delay:-7s;background:radial-gradient(at 32% 29%,white,#8cedf2 35%,#89a6ed 62%,white)}
+@keyframes drift{to{transform:translate3d(7vw,6vh,0) scale(1.09)}}
+.shell{position:relative;background:linear-gradient(115deg,#fcfdffad,#f8fbff69 50%,#e9efffa6);backdrop-filter:blur(27px) saturate(145%);border:1px solid #ffffffca;box-shadow:0 30px 74px -20px #213e8666,inset 0 2px 4px white,inset 2px -2px 2px #ffffffaa}
+aside{background:linear-gradient(160deg,#202f59f5,#101932f5);box-shadow:inset 0 1px 2px #fff9,0 9px 23px #15285e24;backdrop-filter:blur(20px)}
+nav button.active,nav button:hover{background:#ffffff30;box-shadow:inset 0 1px 2px #ffffff73}
+nav button.active{color:#9bfff4}
+.glass,.card,.courses,.visual,.schedule{background:linear-gradient(130deg,#ffffffa8,#ffffff47 64%,#ffffff75);backdrop-filter:blur(22px) saturate(145%);border:1px solid #ffffffb8;box-shadow:inset 1px 1px 1px #fff, inset -1px -1px 2px #ffffff80,0 9px 28px -12px #45589c36}
+header{display:none}h1{font-size:clamp(32px,3.6vw,52px);font-weight:550}
+.courses{display:flex;padding:4px;width:fit-content;border-radius:22px;margin:0 0 14px}
+.courses button{background:none;padding:9px 18px;font-weight:600}
+.courses button[aria-pressed=true],.primary,#toast,.message.user{color:white;background:linear-gradient(135deg,#4558d7,#333ca7);box-shadow:inset 0 1px 1px #ffffff90,0 6px 12px -5px #24379466}
+.primary:hover{background:#283dba}
+.welcome{align-items:center;margin:0 0 15px}
+.welcome h1 span{background:#fff9;color:var(--blue)}
+.schedule{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:20px;margin-bottom:12px;padding:7px 10px 7px 18px;font-weight:500;min-height:50px}
+.skip{background:#fffa;color:#3e469c;padding:9px 14px}
+.metric:nth-child(2){background:linear-gradient(135deg,#7888f5,#445bd8 66%,#434dba);color:white}
+.metric:nth-child(2) small{color:#fff}.metric:nth-child(2) .tile{color:#2939a0}
+.metric:nth-child(2) .meter i{border-color:#fff9;background:linear-gradient(to top,#a1fff2 var(--fill),transparent var(--fill))}
+.metric:hover{background-image:radial-gradient(circle at var(--light),#fffa,transparent 80%)}
+.metric:nth-child(2):hover{background:radial-gradient(circle at var(--light),#7389ff,#414fbe)}
+.mentor{border-color:#ffffffac}.portrait{filter:hue-rotate(35deg) saturate(.72)}
+.mentor button{background:#fbffffe0}
+.muted,.eyebrow,.jump small,.big small,.scale{color:#415576}
+.bar,.legend:before{background:linear-gradient(#354990,#1b294f)}.bar i,.legend i{background:#5ce8dc}.legend i{box-shadow:0 0 0 1px #51b5c7}
+.jump:hover,.twins button:hover,.option:has(:checked),.check:has(:checked),.feedback{background:#c7f8f4}
+.error{background:#ffe6d4}
+.calday.attended{background:#bdceff;border-color:#788be5}.calday.missed{box-shadow:inset 0 -4px #ed8a61}.calday{overflow-wrap:anywhere}
+pre,#draft{background:linear-gradient(140deg,#162446,#101732);color:#c1fcf4;font:15px/1.7 Consolas,monospace;border:1px solid #effaff99;border-radius:19px;tab-size:4}
+#draft{min-height:260px;margin:12px 0;padding:18px}
+.visual{margin-top:18px;border-radius:20px;padding:15px}
+.flow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 16px}
+.step{flex:1 1 90px;text-align:left;display:grid;gap:8px;padding:14px;overflow-wrap:anywhere}
+.step small{font-size:13px}.step strong{font-size:16px;font-weight:600}
+.step[aria-current=true]{background:#344bcb;color:white;box-shadow:0 7px 16px #3248c539;transform:translateY(-4px)}
+.step[aria-current=true] strong{animation:enter .3s}
+details{background:#ffffff80;border-radius:16px;margin:10px 0;padding:14px;line-height:1.6}
+details[open]>:not(summary){animation:enter .35s}
+summary{cursor:pointer;font-weight:550}
+.coach{scroll-margin-top:100px}.coach form{margin-top:20px}.coach textarea{margin:8px 0;min-height:98px}
+#response,#fileStatus{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.next{margin-top:10px}
+a{color:#2e41a3}input,textarea,select{border-color:#c8d3f4;background:#ffffffdc;accent-color:#394ac4}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3c56d2}
+button{transition:transform .28s cubic-bezier(.2,.8,.3,1.2),box-shadow .3s,background-color .3s}
+#view>*{animation:studioEnter .42s cubic-bezier(.21,.82,.31,1) backwards}
+#view>.board{animation-delay:70ms}
+@keyframes studioEnter{from{opacity:0;transform:perspective(950px) translate3d(0,12px,-20px) rotateX(-1deg)}}
+@media(min-width:1101px) and (max-height:850px){
+ .courses{margin-bottom:6px}.welcome{margin-bottom:8px}.schedule{margin-bottom:8px;min-height:42px;padding-block:4px}
+ .welcome h1{font-size:36px}.metrics .metric,.mentor{min-height:157px}.maincol,.shortcuts{gap:7px}
+ .big{font-size:40px}.tabs button{padding:12px}.jump{padding:9px 15px}.plot{gap:14px}
+}
+@media(max-width:700px){
+ .schedule{font-size:14px;flex-wrap:wrap;padding:10px 13px}
+ .courses{width:100%}.courses button{flex:1;padding:10px 4px}
+ .welcome h1{font-size:32px}.welcome .actions{width:100%}.actions .primary{flex:1}
+ .maincol .tabs{flex-wrap:wrap}.tabs button{font-size:14px;padding:11px 7px}
+ .grid,.stack,.board,.maincol{grid-template-columns:minmax(0,1fr)}
+ .visual{padding:10px}.step{flex-basis:40%}.card{overflow-wrap:anywhere}
+ .workbench button{font-size:14px}nav button{padding:10px 6px}
+}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+
+aside{
+ background:linear-gradient(145deg,#30467bbd,#1a285e9e 60%,#172245bd);
+ border:1px solid #ffffffa6;backdrop-filter:blur(28px) saturate(165%);
+ box-shadow:inset 1px 1px 2px #ffffff9e,inset -2px -2px 4px #9fbef84d,0 18px 30px -12px #25376979;
+ z-index:20
+}
+nav button.active,nav button:hover{background:linear-gradient(145deg,#ffffff61,#b9e3ff30);box-shadow:inset 1px 1px 2px #fffd,inset -1px -1px 1px #ffffff69,0 9px 16px #0b21453b}
+nav span{background:#17294bdd;border:1px solid #fffb;backdrop-filter:blur(18px);transform:translateX(-9px) scale(.91);transition:.24s}
+nav button:is(:hover,:focus-visible) span{transform:none}
+.liquid,.courses,.tabs,.maincol .tabs{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--total,2),minmax(0,1fr));gap:0;
+ background:linear-gradient(120deg,#ffffff80,#e2efff55 60%,#ffffff85);
+ box-shadow:inset 1px 1px 1px white,inset -1px -1px 2px #f5fbff,0 7px 22px -10px #43519366;
+ border:1px solid #ffffffae;border-radius:32px;backdrop-filter:blur(26px) saturate(180%);
+ padding:5px;overflow:visible
+}
+.courses{width:275px;max-width:100%}
+.sections{margin-bottom:16px}
+.liquid:before,.courses:before,.tabs:before{
+ content:"";position:absolute;pointer-events:none;inset:5px auto 5px 5px;width:calc((100% - 10px)/var(--total));
+ border-radius:24px;transform:translateX(calc(var(--slot)*100%));z-index:-1;
+ background:linear-gradient(168deg,#778dff,#4259cf 55%,#3848ab);
+ box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 4px #0a357455,0 4px 12px #3850bd40;
+ transition:transform .38s cubic-bezier(.22,.95,.38,1),opacity .2s
+}
+.emptyGlass:before{opacity:0}
+:is(.liquid,.tabs,.courses) button:is(button,[aria-pressed],.primary){background:transparent;box-shadow:none;border-radius:24px;padding:11px 5px;white-space:nowrap;color:#132448;font-weight:550}
+:is(.liquid,.tabs,.courses) button:is([aria-pressed=true],.primary){color:white}
+@media(hover:hover) and (pointer:fine){
+ :is(.liquid,.tabs,.courses) button:hover{background:#ffffff3d;color:#172953;box-shadow:inset 0 1px 2px #fff9}
+ :is(.liquid,.tabs,.courses) button[aria-pressed=true]:hover{color:white;background:#ffffff1a}
+
+ .column:hover .bar{filter:brightness(1.3)}
+}
+
+.maincol{grid-template-rows:auto 1fr}
+.reviewLayout{display:grid;grid-template-columns:minmax(350px, .92fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.reviewLayout h1{font-size:36px;margin-bottom:10px}
+.range{margin:18px 0 0}
+.range label{flex:1}
+.range select{width:100%;margin-top:6px}
+.reviewLayout .modes button{font-size:14px;white-space:normal;padding-inline:2px}
+#practicePanel{scroll-margin-top:24px}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+button:disabled{cursor:default}
+.choices button:disabled{opacity:1}
+.choices .right{background:#b1f5de}
+.choices .wrong{background:#ffe0ce}
+.reviewCode{font:15px/1.7 Consolas,monospace;color:#def9ff;background:#152344}
+@media(max-width:1100px){.reviewLayout{grid-template-columns:1fr}}
+@media(max-width:950px){
+ .shell{backdrop-filter:none;background:#f5faff73}
+ aside{position:fixed;inset:auto 9px max(8px,env(safe-area-inset-bottom)) 9px;display:flex;min-height:0;height:66px;gap:3px;padding:5px;border-radius:25px}
+ aside .brand,aside .avatar{display:grid;place-items:center;padding:0;width:40px;height:42px;margin:0;flex:none}
+ nav{display:flex;margin:0;align-items:center;overflow:visible;gap:0;justify-content:space-evenly}
+ nav button{min-width:0;padding:12px 0;width:19%;max-width:60px}
+ nav span{display:none}
+ main{padding:6px 0 calc(84px + env(safe-area-inset-bottom))}
+ #toast{bottom:calc(86px + env(safe-area-inset-bottom));width:max-content;max-width:90vw}
+ html{scroll-padding-bottom:95px}
+ .brand svg{width:33px;height:33px}
+}
+@media(max-width:540px){
+ .sections,.tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+ .sections button,.tabs button{flex:1 0 auto}
+ .sections:before,.tabs:before{display:none}
+ .sections button[aria-pressed=true],.tabs button.primary{background:linear-gradient(160deg,#687bf1,#3446ba)}
+ .sections button[aria-pressed],.tabs button:is(button,.primary){padding:12px 9px;font-size:13px}
+ .reviewLayout .card{padding:14px}
+ .reviewLayout .modes button{font-size:13px}
+ .courses{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.liquid:before,.courses:before,.tabs:before{transition:none}}
+
+:root{
+ --ease:cubic-bezier(.22,.68,.24,1);
+ --water:linear-gradient(145deg,#ffffff61,#ffffff1c 58%,#c8faff38);
+ --rim:inset 0 1px 1px #fffffff0,inset 0 -1px 2px #fff9,inset 1px 0 1px #ffffff85,0 10px 24px -14px #28418259;
+ --lens:linear-gradient(155deg,#ffffffb3,#a5eeff69 42%,#9cb6ff66 82%,#ffffffa6);
+ --edge:inset 0 1px 2px white,inset 0 -1px 2px #ffffffd9,inset 0 0 0 1px #ffffff91,0 2px 7px #3251a338,0 5px 14px -7px #3852a453;
+}
+html{scrollbar-gutter:stable}
+#view>*,.bar,.portrait,.brand svg,body:before,body:after{animation:none}
+#stage{min-width:0}
+.shell{background:linear-gradient(130deg,#ffffff65,#e1edff4a 54%,#ffffff5c)}
+.glass:not(.mentor),.card,.visual,.schedule,.liquid,.courses,.tabs,.maincol .tabs{
+ background:var(--water);box-shadow:var(--rim);border-color:#ffffff85
+}
+:is(.courses,.liquid,.tabs),.schedule,select,.tile,button:not(.glass,.column,.step,.jump,.metric),nav span{border-radius:999px}
+button,.metric,.mentor,select,nav span{transition:color .18s,background-color .22s,box-shadow .24s,opacity .2s,transform .26s var(--ease)}
+button:hover,.step[aria-current=true]{transform:none}
+button:not(.glass,.primary,.column,.brand,.avatar,.step,.right,.wrong,nav button,.tabs button,.liquid button,.courses button),select{
+ background-color:#ffffff63;box-shadow:var(--rim)
+}
+button.primary:not(.tabs button),.message.user,.step[aria-current=true]{
+ background:linear-gradient(145deg,#4357c7e8,#283ca9d6);box-shadow:var(--edge);color:white
+}
+.metric:nth-child(2),.metric:nth-child(2):hover{background:linear-gradient(135deg,#4e62cecd,#2b42acc7);box-shadow:var(--rim)}
+.mentor button:not(.glass){background:#ffffffba}
+input:not([type=checkbox],[type=radio]),textarea:not(.reviewCode),details{background-color:#ffffff65;box-shadow:var(--rim)}
+:is(.courses,.liquid,.tabs):before,nav:before{
+ border-radius:999px;background:var(--lens);box-shadow:var(--edge);
+ transition:transform .32s var(--ease),opacity .2s;pointer-events:none
+}
+:is(.liquid,.courses,.tabs) button:is(button,[aria-pressed],.primary):is(:hover,:enabled){
+ color:#17294b;background:transparent;box-shadow:none;border-radius:999px;font-weight:550
+}
+:is(.liquid,.courses,.tabs) button:is([aria-pressed=true],.primary):is(:hover,:enabled){color:#112874;font-weight:650}
+:is(.liquid,.courses,.tabs) button:not(.primary,[aria-pressed=true]):enabled:hover{background-color:#ffffff36}
+aside{
+ background:linear-gradient(145deg,#f5fbff63,#b8d1fc45 52%,#ebfaff70);
+ border-radius:999px;box-shadow:var(--edge),0 12px 38px -12px #23468c56;
+ backdrop-filter:blur(36px) saturate(175%);-webkit-backdrop-filter:blur(36px) saturate(175%)
+}
+aside .avatar,aside .brand{border-radius:50%;background:var(--lens);box-shadow:var(--edge);color:#17316c;width:46px;height:46px;padding:0}
+aside .brand svg{background:linear-gradient(145deg,#536ac4c9,#273f90da);color:white}
+aside .teaching{box-shadow:var(--edge),0 0 0 2px #354eab85}
+nav{position:relative;isolation:isolate;gap:0;grid-auto-rows:58px;width:62px}
+nav:before{
+ content:"";position:absolute;left:0;top:6px;width:100%;height:46px;
+ transform:translateY(calc(var(--dock,0)*58px));z-index:-1
+}
+nav.inactive:before{opacity:0}
+nav button,nav button.active,nav button:hover{height:100%;width:100%;padding:0;background:transparent;color:#243965;box-shadow:none}
+nav button.active{color:#152d9d}
+nav button:not(.active):hover{color:#122789;background-color:#ffffff30}
+nav button svg{transition:transform .22s var(--ease)}
+nav button:hover svg{transform:scale(1.08)}
+nav span{background:#263964dd}
+.jump:hover,.twins button:hover,.metric:not(:nth-child(2)):hover,.mentor button:hover,.actions button:hover{box-shadow:var(--edge);background-color:#ffffff40}
+@media(max-width:950px){
+ aside{right:12px;left:12px;max-width:690px;margin-inline:auto;padding:7px;height:66px}
+ aside .brand,aside .avatar{width:44px;height:44px}
+ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:44px;flex:1;height:44px}
+ nav button{max-width:none}
+ nav:before{width:20%;height:44px;top:0;transform:translateX(calc(var(--dock,0)*100%))}
+}
+@media(max-width:540px){
+ .sections,.tabs{display:grid;grid-template-columns:repeat(var(--total),minmax(0,1fr));overflow:visible}
+ .sections:before,.tabs:before{display:block}
+ .sections button[aria-pressed],.tabs button:is(button,.primary){padding-inline:0;font-size:clamp(10px,2.88vw,13px);letter-spacing:-.025em;white-space:normal;min-height:40px}
+ aside{left:6px;right:6px;padding:5px;height:60px}
+ aside .brand,aside .avatar{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){nav:before,.courses:before,.tabs:before,.liquid:before{transition:none!important}}
+
+.studioTop{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:5;margin-bottom:12px}
+.studioTop .courses{margin:0;min-width:0}
+.streak{margin:0;padding:0;background:none;flex:none}
+.streak summary{display:flex;align-items:center;gap:4px;white-space:nowrap;background:var(--water);box-shadow:var(--edge);border-radius:99px;padding:10px 17px;font-size:15px;color:#1e315e}
+.streak summary::-webkit-details-marker{display:none}
+.streakInfo{position:absolute;right:0;top:calc(100% + 6px);width:min(340px,100%);background:#eef5fff5;backdrop-filter:blur(25px);box-shadow:var(--rim),0 14px 35px #24328026;border-radius:26px;padding:20px}
+.trail,.counts{display:flex;gap:6px}
+.trail span{flex:1;text-align:center;border-radius:30px;padding:5px 0;background:#dce6fd;font-size:14px}
+.trail .won{background:#9fefdb}
+.counts label{flex:1;min-width:0;font-weight:600}
+.counts input{display:block;width:100%;border-radius:16px;padding:12px;margin-top:6px;font-size:18px;color:var(--ink)}
+#builder button{margin-bottom:8px}
+#tally progress{width:100%;accent-color:#3756c9}
+.taskLinks{display:flex;gap:6px;flex-wrap:wrap;max-height:154px;overflow:auto;padding:5px}
+.taskLinks button{font-size:13px;padding:9px 12px}
+.taskCard{padding:22px 0;border-top:1px solid #fff;margin-top:16px;scroll-margin-top:12px}
+.taskCard h3{font-size:17px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.taskCard .row{flex-wrap:wrap;gap:6px}
+.taskCard .choices button{border-radius:18px}
+.taskCard textarea{width:100%;min-height:150px}
+@media(max-width:540px){.streak summary span{display:none}.streak summary{font-size:13px;padding:9px 10px}.studioTop .courses{width:100%}.studioTop .courses button[aria-pressed]{font-size:12px;padding-inline:0}}
+
+/* A single contour per control. The selected lens never stacks with a hover fill. */
+:root{--edge:inset 0 1px 1px #ffffffce,0 3px 10px #28468222;--lens:linear-gradient(130deg,#ffffffca,#b1ebffa8 58%,#abbeffa1)}
+aside,.liquid,.courses,.tabs,.maincol .tabs,.schedule{
+ border:0;box-shadow:0 5px 18px -9px #203d8052;
+ background:linear-gradient(115deg,#ffffff6b,#ecf7ff38 65%,#ffffff58)
+}
+aside{background:linear-gradient(145deg,#f4faffab,#bbd7ff87 60%,#edffffad);box-shadow:0 8px 25px #30478324}
+nav button:not(.active):hover,:is(.liquid,.courses,.tabs) button:not(.primary,[aria-pressed=true]):enabled:hover{
+ background-color:transparent;color:#243c9d;box-shadow:none
+}
+aside .brand,aside .brand:hover{background:none;box-shadow:none}
+aside .brand svg{width:40px;height:40px;padding:8px}
+.streak,.streak[open]{background:transparent;box-shadow:none;border:none;backdrop-filter:none}
+.streak summary{box-shadow:0 4px 13px -6px #22397f38;background:linear-gradient(115deg,#ffffffa6,#f5faff5c)}
+.streakInfo progress{width:100%;accent-color:#3458b6}
+.trail .recovered{background:#ffe1a7;color:#633a09}
+.resumeRow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.resumeRow:empty{display:none}
+.taskLinks button[data-result="good"]{background-color:#a9f1db!important}
+.taskLinks button[data-result="retry"]{background-color:#ffdfb8!important}
+@media(max-width:540px){.studioTop .courses button[aria-pressed]{font-size:clamp(10px,3.1vw,13px)}}
+
+
+
+/* Desktop: one horizontal primary navigation, with the original fixed dock on phones. */
+@media(min-width:951px){
+ body{padding:clamp(12px,2vw,28px)}
+ .shell{display:block;padding:clamp(12px,1.4vw,20px);max-width:1440px;min-height:calc(100vh - 4vw)}
+ main{padding:0;max-width:none}
+ .studioTop{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:16px;z-index:21}
+ .studioTop .courses{width:100%;min-width:0}
+ #view>aside{position:relative;inset:auto;display:flex;flex-direction:row;justify-content:space-between;gap:6px;height:auto;min-height:0;min-width:0;padding:6px 8px;border-radius:999px;margin:0}
+ #view>aside .brand,#view>aside .avatar{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;margin:0}
+ #view>aside .brand svg{width:34px;height:34px;padding:7px}
+ #nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:42px;width:auto;height:42px;flex:1;margin:0;gap:0;align-items:center;overflow:visible}
+ #nav:before{top:0;left:0;width:20%;height:42px;transform:translateX(calc(var(--dock,0)*100%))}
+ #nav button{width:100%;height:42px;max-width:none;min-width:0;gap:5px;display:flex;align-items:center;justify-content:center}
+ #nav button svg{width:17px;height:17px;flex:none}
+ #nav span,#nav button:is(:hover,:focus-visible) span{position:static;display:inline;opacity:1;visibility:visible;transform:none;background:none;border:0;box-shadow:none;padding:0;color:inherit;border-radius:0;font-size:13px;font-weight:600;backdrop-filter:none}
+ #nav button.active span{font-weight:700}
+ .sections{width:100%;margin:0 0 16px}
+ .board{grid-template-columns:minmax(0,3.1fr) minmax(225px,1fr);gap:14px}
+ .maincol,.shortcuts{gap:12px}
+ .metrics{gap:12px}
+ .metric,.mentor{min-height:clamp(168px,15vw,234px);padding:clamp(14px,1.45vw,22px)}
+ .shortcuts{grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr))}
+ .twins{display:grid}
+ .plot{min-width:0;gap:20px;padding:18px 22px 38px}
+ .graph{min-height:clamp(145px,23vh,220px)}
+ .welcome{margin-bottom:12px}.schedule{margin-bottom:12px}
+}
+@media(min-width:951px) and (max-width:1190px){
+ .studioTop{grid-template-columns:218px minmax(0,1fr) auto;gap:10px}
+ #nav button svg{display:none}
+ #nav button{padding:0}
+ .board{grid-template-columns:minmax(0,2.6fr) minmax(210px,1fr)}
+ .metric,.mentor{min-height:168px}
+}
+@media(min-width:951px) and (max-height:820px){
+ .board .shortcuts{grid-template-rows:auto repeat(4,minmax(min-content,1fr))}
+ .board .twins button{padding-block:6px;gap:4px}
+ .board .jump{padding-block:6px;gap:2px}
+ .board .jump .tile{height:26px;width:26px}
+ .board .jump small{line-height:1.15}
+ .board{min-height:calc(100vh - 285px)}
+ body{padding:10px}
+ .shell{min-height:calc(100vh - 20px);padding:13px}
+ .board,.metrics,.shortcuts,.maincol{gap:10px}
+ .shortcuts .jump{padding:8px 14px;gap:3px}
+ .shortcuts .tile{width:30px;height:30px}
+ .welcome h1{font-size:34px}
+ .schedule{min-height:42px;padding-block:4px}
+ .studioTop{margin-bottom:10px}.sections{margin-bottom:12px}
+ .metric,.mentor{min-height:164px}
+ .graph{min-height:140px}
+ .plot{gap:16px}
+}
+@media(min-width:951px) and (max-height:730px){
+ .studioTop,.sections,.welcome,.schedule{margin-bottom:8px}
+ .metrics .metric,.metrics .mentor{min-height:148px;padding:12px 16px}
+ .metrics .big{font-size:36px}
+ .plot{padding:12px 22px 34px;gap:14px}
+ .graph{min-height:122px}
+ .shortcuts .jump{padding:6px 13px;gap:2px}
+ .shortcuts .tile{width:26px;height:26px}
+ .jump small{line-height:1.15}
+}
+
+.pointerHalo{
+ position:fixed;left:-90px;top:-90px;width:180px;height:180px;pointer-events:none;
+ z-index:1000;opacity:0;transition:opacity .16s;will-change:transform;
+ background:radial-gradient(circle,#ffffff60 0%,#93faff42 21%,#a6caff26 43%,transparent 70%);
+ mix-blend-mode:screen;
+}
+.pointerHalo.lit{opacity:1}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(button:not(.column),.mentor,select,summary,.option,.check){
+  transition:scale .32s cubic-bezier(.22,.8,.3,1.46),box-shadow .24s,color .2s,background-color .22s,transform .26s var(--ease)
+ }
+ :is(button:enabled:not(.column),.mentor,select,summary,.option,.check):hover{scale:1.022}
+ :is(button.glass,.mentor):hover{scale:1.014;box-shadow:var(--edge),0 9px 22px #426dc82b}
+ :is(button:enabled,summary):active{scale:.99}
+ #nav button:hover svg{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.pointerHalo{display:none}}
+
+/* One continuous transparent lens per selector. */
+.trackingGlass{touch-action:pan-y;user-select:none}
+:is(#nav,.courses,.tabs,.liquid).trackingGlass::before{
+ transition:opacity .18s;
+ scale:calc(1 + var(--strain,0)) calc(1 - var(--strain,0)*.45);
+ border-radius:999px;
+ background:
+  radial-gradient(ellipse 44% 68% at var(--shine) -16%,#fffffff2,transparent 82%),
+  radial-gradient(ellipse 58% 47% at calc(100% - var(--shine)) 114%,#79eaffbd,transparent),
+  linear-gradient(calc(116deg + var(--bend)),transparent calc(var(--shine) - 20%),#fff5 var(--shine),transparent calc(var(--shine) + 17%)),
+  linear-gradient(175deg,#fcffff45,#fff1 42%,#6eacfa15 74%,#e2ffff66);
+ box-shadow:inset 0 1.5px 1px #fff,inset 1.2px 0 1px #ffffffc9,inset -1px -1px 1px #ffffffaa,
+ inset 0 -3px 5px #6198dc41,inset 0 2px 7px #ffffff63,0 1px 2px #2e5e9c4a,0 6px 12px -5px #25498054;
+ backdrop-filter:saturate(170%) brightness(1.055);
+}
+.trackingGlass.following::before{opacity:1!important}
+#nav.trackingGlass button,.trackingGlass.trackingGlass button:is(:hover,:active,:enabled){
+ scale:1!important;background:transparent!important;box-shadow:none!important;transform:none!important
+}
+@media(min-width:700px){
+ #view{display:flex;flex-direction:column;min-height:calc(100dvh - 7vw - 4px)}
+ #view>aside{position:sticky;inset:auto auto 14px;z-index:15;margin:auto auto 0;width:min(100%,960px)}
+ .studioTop .sections{min-width:0;margin:0;width:100%}
+ .studioTop .sections button[aria-pressed]{font-size:clamp(12px,1.1vw,15px);padding-inline:0}
+ #stage{padding-bottom:16px}
+ html{scroll-padding-bottom:88px}
+ #toast{bottom:86px}
+}
+@media(min-width:951px) and (max-height:820px){
+ #view{min-height:calc(100dvh - 48px)}
+ #stage{padding-bottom:10px}
+}
+@media(min-width:700px) and (max-width:950px){
+ .studioTop{display:grid;grid-template-columns: minmax(160px,23%) 1fr auto;gap:9px}
+ .studioTop .courses{width:100%}
+ .studioTop .courses button[aria-pressed]{font-size:13px;padding-inline:0}
+ #view>aside{position:relative;inset:auto;display:flex;flex-direction:row;min-width:0;height:50px;padding:5px}
+ #view>aside .brand,#view>aside .avatar,#view>aside .brand svg{width:36px;height:36px}
+ #nav{min-width:0;height:40px;grid-auto-rows:40px}
+ #nav:before{height:40px}
+ #streakSlot summary span{display:none}
+ #streakSlot summary{padding:10px;font-size:13px}
+ main{padding-bottom:0}
+ #view{min-height:calc(100dvh - 58px)}
+}
+/* Light passes across the lens while the touch targets stay still. */
+.trackingGlass .opticalLabel,#nav.trackingGlass button :is(svg,span){
+ display:inline-block;pointer-events:none;scale:var(--zoom,1);translate:0 var(--lift,0px);
+}
+@media(max-width:950px){#nav.trackingGlass button span{display:none}}
+:is(.trackingGlass:not(#nav),#view>aside,.shell>aside,.streak summary,.schedule){
+ background:linear-gradient(124deg,#ffffff56,#e8f6ff26 48%,#ffffff47);
+ box-shadow:inset 0 1px 1px #ffffffc4,inset 0 -1px 1px #ffffff73,0 5px 14px -6px #27478545;
+ backdrop-filter:blur(25px) saturate(155%);
+}
+#view>aside,.shell>aside{
+ background:linear-gradient(130deg,#effaff94,#d6efff70 50%,#f4ffff91);
+ backdrop-filter:blur(34px) saturate(160%);
+}
+@media(min-width:700px) and (max-width:950px){
+ #view>aside{position:sticky;inset:auto auto 14px;margin:auto auto 0}
+ .studioTop .sections button[aria-pressed]{font-size:clamp(10px,1.42vw,13px);letter-spacing:-.025em}
+ .studioTop .courses button[aria-pressed]{font-size:11px}
+}
+@media(min-width:700px) and (max-width:780px){
+ .studioTop{grid-template-columns:155px 1fr auto;gap:6px}
+ .studioTop .sections button[aria-pressed]{white-space:normal}
+ #streakSlot summary{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .trackingGlass .opticalLabel,#nav.trackingGlass button :is(svg,span){scale:1;translate:none}
+}
+@media(min-width:700px) and (max-width:950px){
+ .studioTop{grid-template-columns:max(178px,24%) minmax(0,1fr) auto}
+ .studioTop .courses button[aria-pressed]{font-size:11px}
+ .studioTop .sections button[aria-pressed]{white-space:normal}
+}
+.standaloneCoach{max-width:760px;margin:auto}
+.standaloneCoach select{width:100%;margin:0 0 14px}
+.coach .chatLink{margin:14px 0 20px}
+.chatLink label{font-size:17px;font-weight:650}
+.chatLink .starterRow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.chatLink .starterRow button{color:#213d86;font-size:13px;padding:8px 11px;background:#ffffff73;box-shadow:var(--edge)}
+.chatLink #doubt{display:block;min-height:105px;resize:vertical;width:100%;background:#ffffff87;line-height:1.5;border-radius:18px;padding:14px;border:1px solid #ffffffbd}
+.chatLink #doubt:focus{outline:2px solid #506ac0;outline-offset:1px}
+.chatLink #sendDoubt{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px 0}
+.chatLink #chatInfo{font-size:13px;line-height:1.55;margin:9px 0 12px}
+.coach .promptPreview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;font-size:13px}
+.coach details{min-width:0}
+.coach{min-width:0;scroll-margin-top:16px}
+
+/* Equal insets on every edge. Only instantaneous speed raises the lens. */
+:is(.courses,.liquid,.tabs,#nav).trackingGlass{
+ --lens-width:calc((100% - 6px)/var(--total,2));
+ --lens-offset:var(--slot,0);
+ isolation:isolate;overflow:visible;padding:3px;
+ border:0;border-radius:999px;
+ background:linear-gradient(150deg,#ffffff57,#dfeaff25 55%,#ffffff43);
+ box-shadow:inset 0 0 0 1px #ffffff87,inset 0 1px 1px #fff8,0 4px 12px -5px #25457330;
+ backdrop-filter:blur(22px) saturate(145%);
+}
+:is(.courses,.liquid,.tabs,#nav).trackingGlass::before{content:none}
+:is(.courses,.liquid,.tabs,#nav).trackingGlass::after{
+ content:"";pointer-events:none;position:absolute;z-index:3;
+ left:3px;top:calc(3px - var(--swell,0px));bottom:calc(3px - var(--swell,0px));
+ width:var(--lens-width);border-radius:999px;
+ transform:translate3d(calc(var(--lens-offset)*100%),0,0) scaleX(calc(1 + var(--strain,0)));
+ background:
+  radial-gradient(ellipse 48% 36% at var(--shine) -16%,#fffc,transparent 93%),
+  radial-gradient(ellipse 55% 28% at calc(100% - var(--shine)) 109%,#d3faff99,transparent),
+  linear-gradient(calc(117deg + var(--bend)),transparent calc(var(--shine) - 17%),#ffffff21 var(--shine),transparent calc(var(--shine) + 17%)),
+  linear-gradient(180deg,#ffffff26,#5775c312 72%,#87cff522);
+ box-shadow:inset 0 0 0 1px #ffffffa6,inset 0 1px 3px #36578e44,inset 0 -1.5px 2px #ffffffac,0 1px 3px #2c528729;
+ backdrop-filter:saturate(135%);
+ transition:opacity .18s;
+}
+.trackingGlass:is(.emptyGlass,.inactive):not(.following)::after{opacity:0}
+:is(#view,.shell) aside:has(#nav.trackingGlass){
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ padding:0;background:none;box-shadow:none;backdrop-filter:none;border:none;
+ height:62px;max-width:740px;bottom:max(18px,env(safe-area-inset-bottom));
+}
+:is(#view,.shell) aside:has(#nav) :is(.brand,.avatar){
+ width:62px;height:62px;flex:0 0 62px;border-radius:50%;
+ background:#eff8ff9c;box-shadow:inset 0 1px 2px #fff,0 6px 16px #2543781f;
+ backdrop-filter:blur(20px);
+}
+#nav.trackingGlass{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:100%;gap:0;
+ flex:1;min-width:0;width:auto;height:62px;padding:3px;margin:0;
+ --total:5;--lens-offset:var(--dock,0);
+ background:linear-gradient(130deg,#f4fbffd4,#e1edffbd,#f5fbffd4);
+ backdrop-filter:blur(32px) saturate(150%);
+}
+#nav.trackingGlass button{
+ height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:3px;padding:0;color:#152137;min-width:0;max-width:none;
+}
+#nav.trackingGlass button svg{display:block;width:23px;height:23px;stroke-width:2}
+#nav.trackingGlass button.active,.trackingGlass:not(#nav) button[aria-pressed=true]:enabled{color:#0664d6}
+#nav.trackingGlass button.active:first-child svg{fill:currentColor}
+#nav.trackingGlass button span,#nav.trackingGlass button:hover span{
+ position:static;display:block;visibility:visible;opacity:1;transform:none;
+ font-size:12px;line-height:1.25;font-weight:600;background:none;box-shadow:none;
+ padding:0;border:none;backdrop-filter:none;color:inherit;
+}
+@media(max-width:699px){
+ :is(#view,.shell) aside:has(#nav.trackingGlass){gap:5px;height:52px;left:7px;right:7px}
+ :is(#view,.shell) aside:has(#nav) :is(.brand,.avatar){width:46px;height:46px;flex-basis:46px}
+ #nav.trackingGlass{height:52px}
+ #nav.trackingGlass button span,#nav.trackingGlass button:hover span{font-size:clamp(8px,2.1vw,11px);letter-spacing:-.025em}
+ #nav.trackingGlass button svg{width:21px;height:21px}
+ main{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){
+ #nav.trackingGlass button span,#nav.trackingGlass button:hover span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.courses,.liquid,.tabs,#nav).trackingGlass::after{transition:none;backdrop-filter:none}
+}
+.trackingGlass button span i{display:inline-block;font-style:normal;pointer-events:none}
+.trackingGlass button span{white-space:nowrap}
+
+@media(max-width:420px){
+ #nav.trackingGlass button span{font-size:8px}
+ .trackingGlass button span {letter-spacing:-.03em}
+}
+@media(max-width:780px){
+ .sections button:last-child .opticalLabel{white-space:normal}
+ .sections button:last-child .opticalLabel i:nth-child(8){display:none}
+ .sections button:last-child .opticalLabel i:nth-child(9){margin-left:2px}
+}
+
+
+/* Unified optical glass finish. The moving lens geometry is unchanged. */
+:root{
+ --ink:#17283d;
+ --muted-glass:#384b60;
+ --glass-blue:#174d83;
+ --glass-clear:linear-gradient(145deg,#fff5 0%,#e4edf239 22%,#f8fbfd14 51%,#b8ccdb29 77%,#f4fbff4a 100%);
+ --glass-surface:linear-gradient(135deg,#ffffff7a,#e7f1f75c 32%,#dae7ee40 64%,#ffffff5c);
+ --glass-line:inset 0 1px 1px #ffffffb0,inset 1px 0 1px #fff9,inset 0 -1px 1px #ffffff75,inset -1px -1px 1px #58738a36,0 7px 22px -13px #243c55a6;
+ --glass-control:linear-gradient(150deg,#ffffff68,#e7eff735 48%,#c3d3e242 82%,#ffffff61);
+ --glass-edge:inset 0 1px 1px #ffffffe0,inset 0 0 0 1px #ffffff89,inset 0 -1px 2px #5e788b43,0 3px 8px -4px #314d66a6;
+ --water:var(--glass-surface);--rim:var(--glass-line);--edge:var(--glass-edge);
+ --lens:var(--glass-control);--lime:#9fd7d3;--blue:#174d83;
+ color:var(--ink);background:#c8d6e1;
+}
+body{
+ background:
+  linear-gradient(157deg,#eaf1f7a6 2%,#c9d6e293 32%,#e9edf0c2 68%,#dce5ec98 100%),
+  repeating-linear-gradient(139deg,transparent 0 15%,#ffffffba 15.15% 15.4%,#edf3f6a8 15.5% 18%,#8c9eaa64 18.3% 22%,#b8c8d789 22.2% 25%,#f7f8f8b3 25.3% 29%,transparent 29.2% 45%),
+  radial-gradient(ellipse at 12% 78%,#f0e7dc 0%,transparent 50%),
+  linear-gradient(144deg,#93aabc,#c2d0dc 54%,#e1ebf1);
+ background-attachment:fixed;
+}
+body:before,body:after{display:none}
+.shell{
+ background:linear-gradient(145deg,#f8fcff4d,#d8e5ee26 48%,#f2f8fc45);
+ border:1px solid #fff8;box-shadow:inset 0 1px 1px #fff9,0 22px 46px -28px #263e56a6;
+ backdrop-filter:none;
+}
+.glass:not(.mentor),.card,.visual,.schedule,.workbench,.streakInfo,
+:is(.trackingGlass:not(#nav),#nav.trackingGlass,.streak summary){
+ background:var(--glass-surface);border-color:#ffffff75;box-shadow:var(--glass-line);
+ backdrop-filter:blur(13px) saturate(115%);-webkit-backdrop-filter:blur(13px) saturate(115%);
+}
+.card,.glass:not(.mentor),.visual,.workbench{border:1px solid #fff7}
+.metric:nth-child(2),.metric:nth-child(2):hover{
+ background:linear-gradient(142deg,#f2f7fc90,#c8dae865 50%,#dfe9f56a);
+ color:var(--ink);box-shadow:var(--glass-line);border:1px solid #fff8;
+}
+.metric:nth-child(2) small,.big small,.muted,.eyebrow,.jump small,.scale,.stat span{color:var(--muted-glass)}
+.metric:nth-child(2) .meter i,.meter i{
+ border-color:#6b879b60;background:linear-gradient(to top,#315f7f var(--fill),#eef5f95c var(--fill));}
+.metric:nth-child(2) .tile,.tile{color:#285277;background:var(--glass-control);box-shadow:var(--glass-edge)}
+.mentor{border:1px solid #fff8;box-shadow:var(--glass-line);background:#243b4bcc}
+.portrait{filter:saturate(.65);background-color:#405160}
+.mentor button:not(.glass){background:#f1f7fadc;color:#17283d;box-shadow:var(--glass-edge)}
+button.primary:not(.tabs button),.step[aria-current=true],.message.user{
+ color:#164573;background:linear-gradient(145deg,#fff9,#c3dceba1 52%,#d6e5edb8);box-shadow:var(--glass-edge);
+}
+button.primary:not(.tabs button):hover{color:#103c67;background:linear-gradient(145deg,#fff9,#c2d9e6b3 52%,#edf8ffb3)}
+button:not(.glass,.primary,.column,.brand,.avatar,.step,.right,.wrong,nav button,.tabs button,.liquid button,.courses button),
+select,.chatLink .starterRow button,.chatLink #doubt,.step{
+ color:var(--ink);background:var(--glass-control);box-shadow:var(--glass-edge);border-color:#fff7;
+}
+button:not(.glass,.column,.brand,.avatar,nav button,.tabs button,.liquid button,.courses button):active{filter:brightness(.96)}
+input:not([type=checkbox],[type=radio]),textarea:not(#draft,.reviewCode),details,
+.chatLink #doubt, .option,.check,.calday,.day,.message,.tag{
+ color:var(--ink);background:linear-gradient(145deg,#ffffff98,#e2edf373);border-color:#ffffffa1;box-shadow:var(--glass-edge)
+}
+.option:has(:checked),.check:has(:checked),.choices .right,.feedback,.calday.attended{background:#d3ebe6;color:#16493c}
+.choices .wrong,.error{background:#f5e1d7;color:#703c27}
+.step[aria-current=true]{color:#164573;background:linear-gradient(145deg,#fff9,#b9d9eaa1 52%,#d6e5edb8);box-shadow:var(--glass-edge)}
+pre,#draft,.reviewCode{color:#e4f4fd;background:linear-gradient(145deg,#1c3449eb,#263f56e8);border:1px solid #ffffff88;box-shadow:inset 0 1px 1px #ffffff3a,0 6px 16px -12px #122b45}
+.bar,.legend:before{background:linear-gradient(133deg,#6e96b3,#385f7e 50%,#365670);box-shadow:inset 1px 0 1px #ffffff75}
+.bar i,.legend i{background:#a0d7d0}
+.tip,#toast{background:#263d52;color:#fff}
+.trail span{background:#e5edf4aa;color:var(--ink)}
+.trail .won{background:#c5e9e2}.trail .recovered{background:#f0dfa9;color:#674717}
+:is(#view,.shell) aside:has(#nav) :is(.brand,.avatar){background:var(--glass-control);box-shadow:var(--glass-edge);color:#174d83;backdrop-filter:blur(12px)}
+#nav.trackingGlass{background:var(--glass-clear);box-shadow:var(--glass-line);backdrop-filter:blur(18px) saturate(125%)}
+:is(.courses,.liquid,.tabs,#nav).trackingGlass{
+ background:var(--glass-clear);box-shadow:var(--glass-line);backdrop-filter:blur(11px) saturate(122%)
+}
+/* Clear glass, the rim supplies definition rather than an extra filled capsule. */
+:is(.courses,.liquid,.tabs,#nav).trackingGlass::after{
+ background:
+  radial-gradient(ellipse 55% 44% at var(--shine) -12%,#ffffffe0,transparent 78%),
+  linear-gradient(calc(115deg + var(--bend)),transparent calc(var(--shine) - 20%),#ffffff42 var(--shine),transparent calc(var(--shine) + 20%)),
+  linear-gradient(166deg,#ffffff21,#d9e7f00d 44%,#728ca320 72%,#ffffff43);
+ box-shadow:inset 0 0 0 1px #ffffffba,inset 0 1px 2px #536f8759,inset 0 -1px 2px #ffffffb5,0 2px 4px #304e6428;
+ backdrop-filter:saturate(120%) contrast(1.025);
+}
+#nav.trackingGlass button.active,.trackingGlass:not(#nav) button[aria-pressed=true]:enabled,.trackingGlass:not(#nav) button.primary:enabled{color:#154c82}
+.trackingGlass button:not(.active,[aria-pressed=true],.primary):enabled{color:#24384e}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #245e96;outline-offset:3px}
+.pointerHalo{opacity:0!important}
+@media(max-width:699px){
+ .shell{background:linear-gradient(145deg,#f4f9fc51,#e1ebf03d);backdrop-filter:none}
+ .glass:not(.mentor),.card,.visual,.schedule,.workbench{backdrop-filter:blur(8px) saturate(112%)}
+ #nav.trackingGlass{backdrop-filter:blur(16px) saturate(125%);background:linear-gradient(145deg,#f4f9fc99,#dceaf18c)}
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+ .glass:not(.mentor),.card,.visual,.schedule,.workbench,.streakInfo,.trackingGlass,#nav.trackingGlass{background:#e8f0f5eF}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.courses,.liquid,.tabs,#nav).trackingGlass::after{transition:none!important;backdrop-filter:none}
+}
+/* Midnight optics */
+html:root{
+ color-scheme:dark;--ink:#f1f6ff;--muted-glass:#b4c4e1;--blue:#8bcaff;--glass-blue:var(--blue);
+ --glass-surface:linear-gradient(135deg,#92bcff21,#13244b69 38%,#1016327a 73%,#7869ed21);
+ --glass-clear:linear-gradient(155deg,#243760ed,#0a1129e8 56%,#242148eb);
+ --glass-control:linear-gradient(150deg,#94baff29,#4c6da821 58%,#977aff2b);
+ --glass-line:inset 0 1px 1px #d7f6ff57,inset 1px 0 1px #99bfff26,inset -1px -2px 3px #846aff26,0 14px 32px -17px #010315e6;
+ --glass-edge:inset 0 1px 1px #d9faff59,inset 0 0 0 1px #bad9ff21,inset 0 -2px 3px #686af735,0 5px 12px -6px #0009;
+ color:var(--ink);background:#040716
+}
+body{background:radial-gradient(ellipse at 0 20%,#0c2861,transparent 51%),radial-gradient(ellipse at 98% 82%,#271755,transparent 54%),#040716;background-attachment:fixed;isolation:isolate;color:var(--ink)}
+#aurora,#edgeLight{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#aurora::before,#aurora::after{content:"";position:absolute;inset:-24%;background:radial-gradient(ellipse 63% 34% at 45% 20%,transparent 55%,#195dff29 72%,#327bff9c 79%,#75eaff99 79.6%,#295dff88 80.3%,transparent 86%);transform:rotate(-23deg);animation:drift 19s ease-in-out infinite alternate}
+#aurora::after{background:radial-gradient(ellipse 59% 39% at 60% 82%,transparent 54%,#511df83b 70%,#7732ff91 78%,#ac8eff99 78.7%,#533df973 80%,transparent 92%);animation-duration:25s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate3d(4%,7%,0) rotate(-11deg) scale(1.09)}}
+#edgeLight{z-index:9999;opacity:0;transition:opacity .85s;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 36% 110px at var(--x) 0,#4d99ffb0,transparent),radial-gradient(ellipse 36% 110px at var(--x) 100%,#8456ffb0,transparent),radial-gradient(ellipse 105px 37% at 0 var(--y),#236effbf,transparent),radial-gradient(ellipse 105px 37% at 100% var(--y),#7954ffb8,transparent);
+ box-shadow:inset 0 0 3px #98dfff,inset 0 0 23px #365aff52}
+#edgeLight.lit{opacity:.83;transition-duration:.32s}
+body .shell{background:linear-gradient(143deg,#09132d55,#070d2394);border-color:#96c3ff36;box-shadow:var(--glass-line)}
+body :is(.glass:not(.mentor),.metric:nth-child(2),.card,.visual,.schedule,.workbench,.streak summary,.streakInfo){background:var(--glass-surface);color:var(--ink);border-color:#acccff30;box-shadow:var(--glass-line);backdrop-filter:blur(17px) saturate(146%)}
+body :is(.streakInfo,#nav.trackingGlass,.trackingGlass){background:var(--glass-clear)}
+body :is(.streak summary,.tile,.metric:nth-child(2) .tile,.brand,.avatar,.trackingGlass button,.trackingGlass button span,a,.skip){color:#bfdbff!important}
+body .trackingGlass button:is(.active,[aria-pressed=true],.primary),body .trackingGlass button:is(.active,[aria-pressed=true],.primary) span{color:white!important;text-shadow:0 1px 4px #07122e}
+body :is(.courses,.liquid,.tabs,#nav).trackingGlass::after{
+ background:radial-gradient(ellipse 65% 50% at var(--shine) 0%,#b4eaff66,transparent 86%),linear-gradient(calc(115deg + var(--bend)),#8ecaff29,transparent 34%,#bdedff26 var(--shine),transparent 70%,#a097ff52),linear-gradient(#347fff33,#544afa24);
+ box-shadow:inset 0 1px 1px #efffffde,inset 2px 0 3px #6dccff8c,inset -2px -1px 2px #ad9affba,inset 0 -5px 9px #5655fc52,0 3px 12px #02071985;
+ backdrop-filter:saturate(165%) contrast(1.08)}
+body :is(.step[aria-current=true],.message.user),body button.primary:not(.trackingGlass button,.tabs button){background:linear-gradient(125deg,#1758be,#543bc0);color:white}
+body :is(input:not([type=checkbox],[type=radio]),textarea,details:not(.streak),.chatLink #doubt,.option,.check,.calday,.day,.message,.tag,.trail span,.skip,select){background-color:#111e3b;background-image:var(--glass-control);border-color:#a3c8ff38;color:var(--ink)}
+body details.streak{background:none;box-shadow:none}
+body :is(.option:has(:checked),.check:has(:checked),.choices .right,.feedback,.calday.attended,.trail .won){background:#114541;color:#b4ffdf}
+body :is(.choices .wrong,.error,.trail .recovered){background:#522836;color:#ffded1}
+body .bar,body .legend:before{background:linear-gradient(155deg,#63c9ff,#475bff 67%,#854afa)}
+body :is(.meter,.metric:nth-child(2) .meter) i{background:linear-gradient(to top,#75cfff var(--fill),#94b8ff29 var(--fill))}
+body :focus-visible{outline-color:#85dfff}
+@media(max-width:699px){body :is(.glass:not(.mentor),.card,.visual,.schedule,.workbench){backdrop-filter:blur(8px)}#edgeLight.lit{opacity:.57}}
+@media(prefers-reduced-motion:reduce){#aurora::before,#aurora::after{animation:none}#edgeLight{display:none}}
+
+</style></head><body><div class="shell"><aside><button class="brand" aria-label="Personal teacher" title="Personal teacher" onclick="navigate('Ask teacher')"></button><nav id="nav"></nav><button class="avatar" aria-label="Learning preferences" onclick="navigate('Settings')">CS</button></aside><main><header><div><div class="eyebrow">CODE STUDIO</div><div id="date" class="subtle"></div></div></header><div id="view"></div></main></div><div id="toast" role="status"></div>
+<script>
+const pythonLessons = [
+{title:'Your first Python program',topic:'Python basics',intro:'Python follows your instructions one line at a time. print() displays a value. कंप्यूटर वही करता है जो तुम code में लिखते हो।',code:'print("Hello, Alex!")\nprint(2 + 3)',output:'Hello, Alex!\n5',lines:['Line 1 prints the text inside quotes. Quotes mark a string.','Line 2 calculates 2 + 3, then prints 5.'],tasks:['Print your name and your AI/ML goal on separate lines.','Print the result of 8 * 7.','Explain the difference between print("5 + 2") and print(5 + 2).'],quiz:[['What does print(3 + 4) display?',['34','7','3 + 4'],1,'Python adds the numbers before printing.'],['Which is text?',['"Hello"','12','False'],0,'Quotes tell Python this is a string.'],['What runs first?',['The last line','The first line','A random line'],1,'These statements execute from top to bottom.']]},
+{title:'Variables and user input',topic:'Python basics',intro:'A variable names a value. input() returns text. int() converts whole-number text into an integer. नाम देकर value को बाद में इस्तेमाल कर सकते हो।',code:'name = input("Your name: ")\nage = int(input("Age: "))\nprint(name)\nprint(age + 1)',output:'With inputs Alex and 20\nAlex\n21',lines:['name stores the text you enter.','input() reads age as text. int() converts it to a whole number.','print(name) displays the stored name.','age + 1 adds numbers because age is an integer.'],tasks:['Ask for two whole numbers and print their sum.','Ask for length and width, then print rectangle area.','Convert Celsius to Fahrenheit with c * 9 / 5 + 32.'],quiz:[['What type does input() return?',['int','str','float'],1,'input() always returns text.'],['What is int("8") + 2?',['82','10','Error'],1,'int converts "8" to the number 8.'],['Which supports a decimal?',['float','int only','print'],0,'float represents decimal values.']]},
+{title:'Decisions with if and else',topic:'Python basics',intro:'Conditions choose which code runs. == compares values. = assigns a value. अगर शर्त सही है तो if वाला भाग चलता है। elif दूसरी शर्त जांचता है।',code:'marks = int(input("Marks: "))\nif marks < 0 or marks > 100:\n    print("Invalid")\nelif marks >= 40:\n    print("Pass")\nelse:\n    print("Retry")',output:'39 → Retry\n40 → Pass\n101 → Invalid',lines:['Read marks as a whole number.','or is true when either range check is true.','Indented code belongs to the condition above it.','elif checks for 40 or more only after the invalid check fails.','else handles the remaining valid marks.'],tasks:['Write an even/odd checker using n % 2.','Print whether a number is positive, negative or zero.','Print the larger of two numbers and handle equality.','Build a calculator for +, -, * and / with a zero-division check.'],quiz:[['40 >= 40 is…',['True','False','Invalid'],0,'>= includes equality.'],['7 % 2 equals…',['3','1','0'],1,'7 divided by 2 leaves remainder 1.'],['Which compares equality?',['=','==','=>'],1,'== compares; = assigns.']]},
+{title:'Loops and factorial',topic:'Python basics',intro:'A loop repeats code. range(start, stop, step) excludes stop. दोहराने वाले काम loop से करो। result = result * i uses the old result to calculate the new one.',code:'n = 4\nresult = 1\nfor i in range(1, n + 1):\n    result = result * i\nprint(result)',output:'24\nTrace of result after each iteration\n1, 2, 6, 24',lines:['n chooses the factorial input.','Start the product at 1 because multiplying by 1 preserves a value.','i becomes 1, 2, 3 and 4. The stop value 5 is excluded.','When i = 3, the old result is 2, so the new result is 2 * 3 = 6.','The unindented print runs once after the loop.'],tasks:['Print 2, 4, 6, 8, 10 using range.','Change the step to 3 and predict 2, 5, 8.','Calculate the sum of 1 through 10.','Trace factorial for 0 and 5. Expected results are 1 and 120.','Use while to print 1 through 5. Update the counter after printing.'],quiz:[['list(range(2, 11, 3)) gives…',['[2, 5, 8]','[2, 5, 8, 11]','[3, 6, 9]'],0,'The stop value is excluded.'],['Why start factorial at 1?',['To skip zero','Multiplying by 0 would keep the result 0','Because range requires it'],1,'1 is the multiplicative identity.'],['After result = 6 and i = 4, result * i is…',['10','24','64'],1,'The existing result is multiplied by i.']]},
+{title:'Lists and useful calculations',topic:'Collections',intro:'Lists store multiple values in order. Indexing starts at 0. एक list में कई marks रख सकते हो।',code:'marks = [40, 65, 75]\nmarks.append(60)\nprint(marks[0])\nprint(sum(marks) / len(marks))',output:'40\n60.0',tasks:['Print the last value using marks[-1].','Find the largest and smallest score.','Use a loop to count scores at least 60.','Check for an empty list before calculating an average.'],quiz:[['First index?',['1','0','-1'],1,'Python indexing starts at zero.'],['append(60) does what?',['Adds 60','Deletes 60','Sorts'],0,'append adds one element at the end.'],['len([2,4,6])?',['12','6','3'],2,'len counts elements.']]},
+{title:'Functions you can reuse',topic:'Collections',intro:'A function packages a task. return gives its result to the caller. एक बार लिखो और कई बार इस्तेमाल करो।',code:'def square(number):\n    return number * number\n\nanswer = square(5)\nprint(answer)',output:'25',tasks:['Write add(a, b) and test negative numbers.','Write is_even(n) returning True or False.','Write average(values) with an empty-list case.'],quiz:[['Function keyword?',['func','def','function'],1,'def starts a function definition.'],['return does what?',['Sends a value to caller','Always prints','Repeats code'],0,'The caller can store the returned value.'],['square(3) returns…',['6','9','3'],1,'3 times 3 is 9.']]},
+{title:'Strings and calculator input',topic:'Mini project',intro:'split() separates a string. Input 12 + 3 with spaces can become three pieces. पहले आसान input format संभालो।',code:'text = "12 + 3"\na, operator, b = text.split()\nprint(float(a) + float(b))',output:'15.0',tasks:['Support +, -, * and / for three-part input.','Show a helpful message for division by zero.','Handle missing pieces using a length check.','Challenge: support 12+3 for positive whole numbers with split("+", 1).'],quiz:[['"a b".split() returns…',['["a", "b"]','"ab"','2'],0,'Default split separates whitespace.'],['float("3.5") gives…',['3','3.5','Error'],1,'float parses a decimal.'],['Before dividing check…',['The first number is zero','The divisor is zero','The operator is text'],1,'Dividing by zero raises an error.']]},
+{title:'Dictionaries and a study log',topic:'Mini project',intro:'Dictionaries connect keys to values. दिन का नाम key और minutes उसकी value है।',code:'minutes = {"Mon": 30, "Tue": 45}\nminutes["Wed"] = 60\nprint(sum(minutes.values()))',output:'135',tasks:['Print Tuesday’s minutes.','Add a new study day and recalculate the total.','Count days with at least 45 minutes.','Turn the study summary into a function.'],quiz:[['A dictionary stores…',['Only numbers','Key-value pairs','Only text'],1,'Each key maps to a value.'],['minutes["Tue"] gives…',['45','Tue','30'],0,'The key selects its value.'],['values() returns…',['Keys','Stored values','Length'],1,'Use values for calculations over the amounts.']]},
+{title:'Files and saved records',topic:'Python practice',intro:'with closes a file when you finish using it. फाइल में लिखने से data program बंद होने के बाद भी रहता है।',code:'with open("practice.txt", "w", encoding="utf-8") as file:\n    file.write("Today I practised functions.")\n\nwith open("practice.txt", encoding="utf-8") as file:\n    print(file.read())',output:'Today I practised functions.',tasks:['Save three study notes on separate lines.','Read the notes back.','Try append mode a and explain how it differs from w.'],quiz:[['w mode…',['Appends','Replaces file contents','Only reads'],1,'w truncates an existing file.'],['with helps…',['Close the file','Run a loop','Sort text'],0,'The context manager closes the file.'],['Append mode?',['a','r','w'],0,'a adds content at the end.']]},
+{title:'Errors and revision day',topic:'Revision',intro:'try and except handle expected failures. गलत input पर program को useful message देना सीखो।',code:'try:\n    number = int(input("Whole number: "))\n    print(number * 2)\nexcept ValueError:\n    print("Please enter a whole number.")',output:'Input 4 → 8\nInput hello → Please enter a whole number.',tasks:['Add invalid-number handling to your calculator.','Rebuild factorial from memory.','Rebuild the study log without copying.','Explain one bug and the input that revealed it.'],quiz:[['int("hello") raises…',['ValueError','No error','0'],0,'The text is not a valid integer.'],['except runs when…',['Always','Its matching exception occurs','Only at startup'],1,'It handles the specified failure.'],['Best way to verify a fix?',['Retest failing input','Rename the file','Skip the case'],0,'Reproduce the original failure to verify the correction.']]},
+{title:'Arrays with NumPy',topic:'Data foundations',intro:'Install numpy, pandas, matplotlib and scikit-learn in your terminal with python -m pip install numpy pandas matplotlib scikit-learn. NumPy performs calculations on arrays. एक operation हर value पर लग सकता है।',code:'import numpy as np\nvalues = np.array([30, 45, 60])\nprint(values + 5)\nprint(values.mean())',output:'[35 50 65]\n45.0',tasks:['Multiply every value by 2.','Calculate the mean manually and compare.','Explain a vector as an ordered collection of numbers.'],quiz:[['values + 5…',['Adds to every value','Appends 5','Changes only first'],0,'Array arithmetic is elementwise.'],['Mean of 2, 4, 6?',['4','6','12'],0,'Sum divided by count is 4.'],['np is…',['An import alias','A data file','A loop'],0,'The alias shortens numpy references.']]},
+{title:'Tables with pandas',topic:'Data foundations',intro:'A DataFrame is a table with named columns. एक row एक दिन और एक column एक तरह का data है।',code:'import pandas as pd\ndf = pd.DataFrame({"day": ["Mon", "Tue", "Wed"], "minutes": [30, 45, 60]})\nprint(df[df["minutes"] >= 45])',output:'   day  minutes\n1  Tue       45\n2  Wed       60',tasks:['Calculate the minutes column mean.','Add a fourth row with 15 minutes.','Save with df.to_csv("study.csv", index=False).','Read the CSV using pd.read_csv.'],quiz:[['DataFrame means…',['A table','A single number','An image'],0,'Rows and named columns form a table.'],['Filter >=45 keeps…',['Mon','Tue and Wed','All days'],1,'45 and 60 meet the condition.'],['Mean after adding 15?',['37.5','45','50'],0,'150 / 4 = 37.5.']]},
+{title:'Visualise your study habits',topic:'Mini project',intro:'A bar chart compares categories. दिन और minutes को साथ दिखाओ।',code:'import matplotlib.pyplot as plt\nplt.bar(["Mon", "Tue", "Wed"], [30, 45, 60])\nplt.xlabel("Day")\nplt.ylabel("Minutes")\nplt.show()',output:'A bar chart with heights 30, 45 and 60.',tasks:['Make a chart from your study CSV.','Label both axes.','Write two observations supported by the data.','Compare mean and median using a day with 300 minutes.'],quiz:[['Tallest bar?',['Mon','Tue','Wed'],2,'60 is the largest amount.'],['Y axis measures…',['Minutes','Day names','Accuracy'],0,'Height represents minutes studied.'],['A very large value affects…',['Mean strongly','No average','Only labels'],0,'Mean uses the magnitude of every value.']]},
+{title:'Features and labels',topic:'First machine learning model',intro:'Features are inputs. A label is the answer you want to predict. Flower measurements देखकर species पहचानना classification है।',code:'from sklearn.datasets import load_iris\nX, y = load_iris(return_X_y=True)\nprint(X.shape)\nprint(y.shape)',output:'(150, 4)\n(150,)',tasks:['Print the first measurement row and its label.','Explain 150 rows and 4 features.','Name features and a label for a house-price problem.'],quiz:[['X holds…',['Measurements','Only answers','Quiz scores'],0,'X contains input features.'],['y holds…',['The target labels','Four measurements','Row names'],0,'y contains labels.'],['Predicting a species is…',['Classification','Regression','Sorting'],0,'The output is a category.']]},
+{title:'Training and testing',topic:'First machine learning model',intro:'Keep some examples unseen during training to evaluate predictions. अभ्यास और परीक्षा के लिए अलग examples रखो।',code:'from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nX, y = load_iris(return_X_y=True)\nXtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nprint(len(Xtr), len(Xte))',output:'120 30',tasks:['Explain why training accuracy alone is insufficient.','Change test_size to 0.3 and predict row counts.','Explain why a fixed random_state helps repeat an experiment.'],quiz:[['20% of 150?',['20','30','120'],1,'150 * 0.2 = 30.'],['Test examples are used to…',['Check generalisation','Teach every training step','Guarantee perfection'],0,'Held-out examples estimate performance on unseen data.'],['random_state helps…',['Repeat the split','Increase accuracy always','Remove labels'],0,'A fixed seed makes this split reproducible.']]},
+{title:'Train a flower classifier',topic:'Mini project',intro:'A decision tree learns questions about measurements. Day 15 का split इस program में पहले चलाओ।',code:'from sklearn.tree import DecisionTreeClassifier\nmodel = DecisionTreeClassifier(max_depth=2, random_state=42)\nmodel.fit(Xtr, ytr)\npredictions = model.predict(Xte)\nprint((predictions == yte).mean())',output:'An accuracy between 0 and 1, calculated from your test predictions.',tasks:['Compare the first five predictions with the true labels.','Count correct predictions and divide by 30.','Compare against always predicting the most common training label.','Write what data, split and model you used.'],quiz:[['fit does what?',['Trains the model','Deletes rows','Prints predictions'],0,'fit learns from the training examples.'],['Accuracy is…',['Correct / total','Total / correct','Number of features'],0,'Accuracy is the fraction of correct predictions.'],['A baseline is…',['A simple comparison model','Guaranteed best model','The test data'],0,'It helps judge whether learning added value.']]}
+];
+const pythonSteps = [
+ ['Python instructions ko upar se neeche padhta hai. Quotes ke andar ka text seedha print hota hai.', 'Text → Hello, Alex!|Math → 2 + 3|Output → 5'],
+ ['Input pehle text hota hai. Number se calculation ke liye int lagao.', 'Input → "20"|int → 20|20 + 1 → 21'],
+ ['Pehle invalid marks hatao. Phir pass ki condition check karo. 40 bhi pass hai.', 'Input → 40|Outside 0–100? → No|40 >= 40? → Yes|Output → Pass'],
+ ['Har round mein purana result aur current i multiply hote hain. Last value 5 range mein include nahi hoti.', 'Start → result = 1|i = 1 → 1 × 1 = 1|i = 2 → 1 × 2 = 2|i = 3 → 2 × 3 = 6|i = 4 → 6 × 4 = 24'],
+ ['List ka pehla index 0 hai. Append karne par nayi value end mein aati hai.', 'Start → [40,65,75]|Append → 60|Total → 240|Average → 240 / 4 = 60'],
+ ['Function ko input do. Return se answer wapas milta hai, jise doosri calculation mein use kar sakte ho.', 'Call → square(5)|Inside → 5 × 5|Return → 25'],
+ ['Split spaces par expression ko todta hai. Operator ke hisaab se calculation select karo.', 'Input → 12 + 3|Tokens → 12, +, 3|Numbers → 12.0, 3.0|Add → 15.0'],
+ ['Key se value milti hai. Jaise Tue se Tuesday ke minutes.', 'Mon → 30|Tue → 45|Wed → 60|Total → 135'],
+ ['File mein save kiya hua text program band hone ke baad bhi rehta hai.', 'Open → practice.txt|Write → study note|Close → saved|Read → same note'],
+ ['Galat input par matching except block chalta hai. Isse program helpful message de sakta hai.', 'Input → hello|int → ValueError|except → enter a whole number'],
+ ['Array mein ek hi operation sabhi values par lag sakta hai. Plus 5 se original array change nahi hota.', 'Input → [30,45,60]|Add 5 → [35,50,65]|Original mean → 45'],
+ ['Table mein har row ek din hai. Condition har row ko rakhti ya hataati hai.', 'Mon 30 → drop|Tue 45 → keep|Wed 60 → keep'],
+ ['Bar ki height se minutes compare karo. Scale aur labels zaroor dekho.', 'Mon → 30 min|Tue → 45 min|Wed → 60 min'],
+ ['Measurements ko features bolte hain. Jis species ko predict karna hai woh label hai.', 'Flower → 4 measurements|X → 150 rows × 4|y → 150 species labels'],
+ ['Training ke examples se model seekhta hai. Test set naye examples par performance dikhata hai.', 'All → 150 flowers|Train 80% → 120|Test 20% → 30'],
+ ['Pehle Day 15 ka split chalao. Model ko training data do aur test predictions ko actual labels se compare karo.', 'Fit → 120 rows|Predict → 30 rows|Example → 27 correct|Accuracy → 27 / 30 = 90%']
+];
+const pythonCourse=pythonLessons.map((lesson,i)=>({
+ ...lesson, intro:lesson.intro.split(/[\u0900-\u097f]/)[0].replace(/(?:Flower measurements|Day 15)\s*$/,'').trim()+' '+pythonSteps[i][0],
+ trace:pythonSteps[i][1]
+}));
+const cppMaterial=[
+ ['Your first C++ program','Basics','cout sends text to the screen. main se execution start hota hai. Semicolon se statement end hota hai.',
+ 'cout << "Hello, Alex!";','Hello, Alex!','Start → main()|cout → Hello, Alex!|return 0 → success',
+ 'Print your name.|Print your goal on a new line using endl.|Print 8 * 7 without quotes.',
+ 'Which function starts this program?','main','cout','include','main is the entry point.'],
+ ['Variables and types','Basics','int stores a whole number. double decimal values ke liye hai. Initial value dena achhi habit hai.',
+ 'int hours = 2;\ndouble rate = 1.5;\ncout << hours * rate;','3','hours → 2|rate → 1.5|2 × 1.5 → 3',
+ 'Store your age and print it.|Calculate rectangle area.|Compare 5 / 2 with 5.0 / 2.',
+ 'Which type holds 1.5?','double','int','bool','double can represent fractional values.'],
+ ['Input and operators','Basics','cin reads values separated by spaces. Do numbers enter karo aur unka sum dekho.',
+ 'int a, b;\ncin >> a >> b;\ncout << a + b;','15','Input → 12 3|a → 12|b → 3|Sum → 15',
+ 'Enter 12 and 3 separated by a space.|Print their difference and product.|Use % to find the remainder for 13 and 5.',
+ 'Which reads input?','cin >> a','cout << a','int a','The extraction operator reads a value into a.'],
+ ['Decisions with if and else','Control flow','Only the matching branch runs. Jab remainder zero ho to number even hai.',
+ 'int n = 7;\nif (n % 2 == 0) {\n    cout << "Even";\n} else {\n    cout << "Odd";\n}','Odd','n → 7|7 % 2 → 1|1 == 0 → false|else → Odd',
+ 'Test 0 and -4.|Compare two numbers including ties.|Build a grade checker with invalid marks handling.',
+ 'Which compares two values?','==','=','++','A double equals checks equality.'],
+ ['Loops and factorial','Control flow','A for loop repeats while the condition holds. Har round ke baad i ek badhta hai.',
+ 'int result = 1;\nfor (int i = 1; i <= 4; ++i) {\n    result *= i;\n}\ncout << result;','24','Start → 1|i = 1 → 1|i = 2 → 2|i = 3 → 6|i = 4 → 24',
+ 'Print the table of 7.|Rewrite with while.|Calculate factorial for 0 through 10.',
+ 'What does ++i do here?','Adds one','Doubles i','Resets i','The increment runs after each iteration.'],
+ ['Build a calculator','Mini project','switch chooses a case based on an operator. break se current case ke baad switch se bahar aa jaate hain.',
+ 'double a = 12, b = 3;\nchar op = \x27/\x27;\nswitch (op) {\n    case \x27/\x27: if (b != 0) cout << a / b; else cout << "Invalid"; break;\n    default: cout << "Unknown";\n}','4','Read → 12 / 3|Case → division|3 != 0 → true|Result → 4',
+ 'Add +, - and * cases.|Read a, op and b with cin.|Test 8/0 and an unknown operator.',
+ 'Which handles unmatched cases?','default','continue','return','default handles an unrecognised operator.'],
+ ['Arrays and indexing','Data structures','An array holds a fixed number of elements. Counting zero se start hoti hai.',
+ 'int marks[] = {40, 65, 75};\ncout << marks[1];','65','Index 0 → 40|Index 1 → 65|Index 2 → 75',
+ 'Print the last item.|Sum values using a range-based loop.|Find the maximum without sorting.',
+ 'Last valid index for 3 values?','2','3','1','Indices are 0, 1 and 2.'],
+ ['Strings and text','Data structures','A string stores text. size() se is ASCII example mein letters ka count milta hai.',
+ 'string word = "logic";\ncout << word.size();','5','Text → logic|First letter → l|Length → 5',
+ 'Read a full name using getline.|Count vowels.|Reverse a word with a loop.',
+ 'Which reads spaces in a line?','getline(cin, word)','cin >> word','word.size()','getline reads until the delimiter, normally a newline.'],
+ ['Functions and return values','Functions','Function ek reusable kaam karta hai. Return value ko caller dobara use kar sakta hai.',
+ 'cout << square(6);','36','Call → square(6)|Multiply → 6 × 6|Return → 36',
+ 'Change the argument to 9.|Write an isEven function.|Write a function that returns the larger input.',
+ 'What does return do?','Sends a value back','Always prints','Starts a loop','The caller receives the result.', 'int square(int n) { return n * n; }'],
+ ['References and pointers','Functions','A reference gives an existing variable another name. Pointer us variable ka address store karta hai.',
+ 'int score = 8;\nint& alias = score;\nint* ptr = &score;\nalias += 2;\ncout << *ptr;','10','score → 8|alias → same score|Add 2 → 10|Read *ptr → 10',
+ 'Change score through *ptr.|Write a swap function using references.|Explain why an uninitialised pointer must never be dereferenced.',
+ 'What does &score produce here?','Address of score','Copy of score','A string','The address operator gives a pointer to score.'],
+ ['Vectors and iteration','Data structures','A vector can grow. push_back se end mein element judta hai.',
+ 'vector<int> scores{5, 7};\nscores.push_back(9);\nint total = 0;\nfor (int x : scores) total += x;\ncout << total;','21','Start → 5, 7|Append → 9|Running sum → 5, 12, 21',
+ 'Print the size.|Find the average with an empty-vector check.|Count values above 6.',
+ 'Which grows a vector by one?','push_back','size','empty','push_back appends one element.'],
+ ['Classes and objects','OOP','A class describes a type. Object us class ka actual instance hai. Public method ko object se call karo.',
+ 'Counter c;\nc.add();\ncout << c.value();','1','Create → c|Private count → 0|Call add → 1|Read value → 1',
+ 'Call add twice.|Add a reset method.|Explain why count stays private.',
+ 'What is c?','An object','A header','A loop','c is an instance of Counter.', 'class Counter {\n    int count = 0;\npublic:\n    void add() { ++count; }\n    int value() const { return count; }\n};'],
+ ['Constructors and encapsulation','OOP','Constructor sets the starting state. Object bante hi initial value mil jaati hai.',
+ 'Timer timer(45);\ncout << timer.read();','45','Create → Timer(45)|Initialise → minutes = 45|Read → 45',
+ 'Create two timers.|Add a method to extend time.|Prevent a negative duration.',
+ 'When is the constructor called?','During construction','At every print','At deletion','The constructor initialises the object.', 'class Timer {\n    int minutes;\npublic:\n    Timer(int m) : minutes(m) {}\n    int read() const { return minutes; }\n};'],
+ ['Inheritance and polymorphism','OOP','A derived class can override a virtual function. Base reference se bhi actual object ka method chalta hai.',
+ 'Dog dog;\nAnimal& pet = dog;\npet.speak();','Woof','Object → Dog|Reference → Animal&|Virtual call → Dog::speak|Output → Woof',
+ 'Create a Cat class.|Compare calls with and without virtual and override.|Explain runtime polymorphism in your own words.',
+ 'Which keyword enables dynamic dispatch here?','virtual','private','static','A virtual call through the base reference selects the override.', 'struct Animal { virtual void speak() { cout << "Sound"; } };\nstruct Dog : Animal { void speak() override { cout << "Woof"; } };'],
+ ['Reading and writing files','File handling','Streams move data between code and files. Braces khatam hote hi output stream close hoti hai. This example appends to study-log.txt.',
+ '{\n    ofstream log("study-log.txt", ios::app);\n    if (!log) return 1;\n    log << 45 << endl;\n}\nifstream input("study-log.txt");\nint n, sum = 0;\nwhile (input >> n) sum += n;\ncout << sum;','45','New file → empty|Append → 45|Read first run → 45|Second run → 90',
+ 'Run in a new practice folder.|Check what happens after two runs.|Print the number of sessions too.',
+ 'Which mode appends?','ios::app','ios::trunc','ios::in','Append mode writes at the end.'],
+ ['Build a marks analyser','Mini project','Combine vectors, functions and conditions. Har valid mark count karo aur total se percentage nikalo.',
+ 'vector<int> marks{35, 40, 80, 85};\nint passed = 0;\nfor (int mark : marks) {\n    if (mark >= 40) ++passed;\n}\ncout << 100.0 * passed / marks.size();','75','Marks → 35, 40, 80, 85|Passed → 3 of 4|Percentage → 75',
+ 'Accept marks using cin.|Reject invalid marks and handle an empty class.|Add a function for the average.|Save the summary to a file and verify it.',
+ 'Why use 100.0?','Floating-point arithmetic','Sorts marks','Rounds up','The decimal literal avoids integer division.']
+];
+function quizItem(question,correct,wrong1,wrong2,why,slot){
+ const options=[wrong1,wrong2];
+ options.splice(slot,0,correct);
+ return [question,options,slot,why];
+}
+const cppCourse=cppMaterial.map(([title,topic,intro,body,output,trace,exercises,question,answer,a,b,why,extra=''],i)=>{
+ const headers=['iostream',...['string','vector','fstream'].filter(name=>body.includes(name))];
+ const code=[...headers.map(name=>'#include <'+name+'>'),'using namespace std;',extra,'int main() {',...body.split('\n').map(line=>'    '+line),'    return 0;','}'].join('\n');
+ const explanations=[
+  'iostream gives you cout. The << operator sends the text to the screen. return 0 tells the system the program finished successfully.',
+  'hours stores 2 as an integer. Multiplying by 1.5 gives a double. cout displays the value 3 without extra zeros.',
+  'Type 12 3 and press Enter. The first >> stores 12 in a and the second stores 3 in b. The sum is calculated before printing.',
+  'The remainder is 1. The comparison is false, so execution jumps to the else block.',
+  'result *= i means result = result * i. When i is 3 the old result is 2, so the new result is 6.',
+  'The operator is a single character. The matching case checks b before dividing. Try b = 0 to see Invalid.',
+  'The array has three slots. Index 1 points to the second slot, which holds 65.',
+  'The string has five ASCII letters. size() returns the number of stored characters in this example.',
+  'The function above main receives a copy of 6 as n. It returns 36, which cout then prints.',
+  'alias and score name the same variable. ptr points to that variable, so *ptr reads its updated value.',
+  'push_back adds 9. Each loop takes one value from scores and adds it to total.',
+  'Each Counter owns its own count. add changes it, while the const method value reads it.',
+  'The constructor receives 45 as m. The initializer minutes(m) sets the private field before the constructor body runs.',
+  'pet refers to dog. The virtual method chooses Dog’s implementation at runtime, so it prints Woof.',
+  'Run in a new folder. Each run appends 45. The loop stops when reading the next integer fails at the end of the file.',
+  'Only 35 fails. Three passing scores divided by four gives 0.75. Multiplication by 100.0 turns that into a percentage.'
+ ];
+ const choices=['0','1','10','24','Error','5'].filter(x=>x!==output);
+ return {title,topic,intro,code,output,trace,lines:[explanations[i]],tasks:exercises.split('|'),quiz:[
+ quizItem(question,answer,a,b,why,(i+1)%3),
+ quizItem('Predict the output for the example shown.'+(i===2?' Use 12 and 3.':i===14?' Start with an empty file.':''),output,choices[i%4],choices[i%4+1],trace.split('|').at(i===0?-2:i===14?-2:-1),i%3)
+ ]};
+});
+
+const courses={python:pythonCourse,cpp:cppCourse};
+let course=localStorage.getItem('journey-course')==='cpp'?'cpp':'python';
+const courseName=()=>course==='cpp'?'C++':'Python';
+const courseKey=()=>course==='cpp'?'cpp-journey-v1':'python-journey-v1';
+let lessons,key,state;
+function loadCourse(){
+ lessons=courses[course];
+ key=courseKey();
+ state=null;
+ try{state=JSON.parse(localStorage.getItem(key));}catch{}
+ if(state?.version!==1)state={version:1,start:today(),startDay:1,done:{},attendance:{},quizzes:{},tasks:{},notes:{},drafts:{},revision:{}};
+ state.skipped??={};
+ state.course=course;
+ save();
+}
+function switchCourse(next){
+ if(next===course)return;
+ course=next;
+ localStorage.setItem('journey-course',course);
+ loadCourse();
+ selected=current();
+ chartStart=selected>8?8:0;
+ filter='All';
+ navigate('Home');
+}
+function coursePicker(){
+ return `<div class="courses" aria-label="Course">${['python','cpp'].map(c=>`<button aria-pressed="${course===c}" onclick="switchCourse('${c}')">${c==='cpp'?'C++':'Python & ML'}</button>`).join('')}</div>`;
+}
+function scheduled(){
+ return lessons.findIndex((_,i)=>i+1>=state.startDay&&due(i+1)===today())+1;
+}
+function current(){
+ const d=scheduled();
+ if(d&&!state.done[d]&&!state.skipped[d])return d;
+ return lessons.findIndex((_,i)=>i+1>=state.startDay&&!state.done[i+1]&&!state.skipped[i+1])+1 ||
+ lessons.findIndex((_,i)=>!state.done[i+1])+1||lessons.length;
+}
+function skipControl(){
+ const d=scheduled();
+ if(!d||state.done[d])return '';
+ return `<button class="skip" onclick="toggleSkip()">${state.skipped[d]?'Undo skip':'Skip today'} · Day ${d}</button>`;
+}
+function toggleSkip(){
+ const d=scheduled();
+ if(!d||state.done[d])return;
+ if(state.skipped[d])delete state.skipped[d];
+ else state.skipped[d]=today();
+ save();render();
+ toast(state.skipped[d]?'Day '+d+' moved to Backlog.':'Day '+d+' restored.');
+}
+function scheduleSummary(){
+ const d=scheduled();
+ return `<div class="schedule"><span>${d?'Today · Day '+d+' · '+esc(lessons[d-1].title):'Schedule starts '+esc(state.start)+' · '+courseName()}${d&&state.done[d]?' · Completed':''}</span>${skipControl()}</div>`;
+}
+function stepThrough(l){
+ const parts=l.trace.split('|');
+ return `<div class="visual"><div class="row"><h3>Step through the example</h3><span id="stepCount"></span></div><div class="flow">${parts.map((p,i)=>{
+ const [label,value]=p.split(' → ');
+ return `<button class="step" onclick="showStep(${i})"><small>${esc(label)}</small><strong>${esc(value||label)}</strong></button>`;
+ }).join('')}</div><div class="row"><button onclick="showStep(0)">Reset</button><button class="primary" id="nextStep" onclick="showStep(traceIndex+1)">Next step</button></div></div>`;
+}
+let traceIndex=0;
+function showStep(index){
+ const nodes=[...document.querySelectorAll('.step')];
+ if(!nodes.length)return;
+ traceIndex=index%nodes.length;
+ nodes.forEach((n,i)=>n.setAttribute('aria-current',String(i===traceIndex)));
+ document.getElementById('stepCount').textContent=(traceIndex+1)+' / '+nodes.length;
+ document.getElementById('nextStep').textContent=traceIndex===nodes.length-1?'Replay':'Next step';
+}
+function lessonPrompt(l,question){
+ return ['Help me learn '+courseName()+' in simple English and Roman Hinglish. I am a beginner. Use a small example and explain the reasoning. For exercises, start with a hint.',
+  'Day '+selected+' - '+l.title,
+  'Lesson example:',l.code,'Expected output:',l.output,'My question:',question.trim()].join('\n');
+}
+function prepareQuestion(form){
+ const field=form.querySelector('#doubt');
+ const q=lessonPrompt(lessons[selected-1],field.value);
+ form.elements.namedItem('q').value=q;
+ form.querySelector('.promptPreview').textContent=q;
+ field.setCustomValidity(!field.value.trim()?'Type a question or choose a suggestion.':
+  new URLSearchParams({q}).toString().length>6500?'Please shorten your question so the link fits.':'');
+}
+function suggestQuestion(button){
+ const field=button.form.querySelector('#doubt');
+ const text=button.dataset.prompt;
+ if(field.value.trim()&&!field.dataset.suggested){
+  field.setRangeText(' '+text,field.value.length,field.value.length,'end');
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+  field.focus();
+  return;
+ }
+ field.value=text;
+ field.dispatchEvent(new Event('input',{bubbles:true}));
+ field.dataset.suggested='true';
+ field.focus();
+}
+function chatLink(l){
+ const questions=[
+  ['Explain code','Walk me through this example line by line.'],
+  ['Dry run','Show a dry run in a table. How do the values change and why do we get this output?'],
+  ['Practice hint','Give me just the first hint for this exercise: '+(l.tasks.find((_,i)=>!state.tasks[selected+'-'+i])||l.tasks[0])],
+ ];
+ const draft=unsent[course+'-'+selected+'-doubt']||'';
+ return `<form class="chatLink" action="https://chatgpt.com/" method="get" target="_blank" rel="noopener noreferrer"
+  onsubmit="prepareQuestion(this);if(!this.reportValidity())event.preventDefault()">
+  <label for="doubt">Ask about this lesson</label>
+  <div class="starterRow">${questions.map(([label,q])=>'<button type="button" data-prompt="'+esc(q)+'" onclick="suggestQuestion(this)">'+label+'</button>').join('')}</div>
+  <textarea id="doubt" required maxlength="3000" aria-describedby="chatInfo" placeholder="Is example mein line 3 kaise kaam karti hai?" oninput="delete this.dataset.suggested;prepareQuestion(this.form)">${esc(draft)}</textarea>
+  <input type="hidden" name="q" value="">
+  <button class="primary wide" id="sendDoubt">Ask ChatGPT <span aria-hidden="true">↗</span></button>
+  <p class="subtle muted" id="chatInfo">Opens ChatGPT in a new tab. Press Send there if needed. Your question and the lesson example appear in the link and may stay in browser history. Leave out private information.</p>
+  <details><summary>Preview shared text</summary><pre class="promptPreview">${esc(lessonPrompt(l,draft))}</pre></details>
+ </form>`;
+}
+function hints(l){
+ return `<section class="card coach"><h2>${icon('star')} Lesson assistant</h2>
+ <p class="subtle">${courseName()} · Day ${selected} · ${esc(l.title)}</p>
+ ${connected?'':chatLink(l)}
+ <h3>Quick help</h3>
+ <details><summary>Explain in Hinglish</summary><p>${esc(l.intro)}</p><ol>${l.trace.split('|').map(s=>'<li>'+esc(s)+'</li>').join('')}</ol></details>
+ <details><summary>Give me a practice hint</summary><p>${esc(l.tasks[0])}</p><p>${esc(l.quiz[0][3])} Change one value in the example, predict the output, then run it in VS Code.</p></details>
+ <details><summary>Quiz revision</summary>${l.quiz.map(q=>'<p>'+esc(q[0])+'<br>'+esc(q[3])+'</p>').join('')}</details>
+ ${connected?'<form onsubmit="askInline(event)"><label for="doubt">Ask about this lesson</label><textarea id="doubt" maxlength="4000" required placeholder="Line 4 kaise kaam karti hai?"></textarea><button class="primary wide" id="sendDoubt">Ask teacher</button></form><p class="subtle muted">Includes your draft.</p><div id="response" role="status"></div>':''}</section>`;
+}
+async function askInline(event){
+ event.preventDefault();
+ const question=document.getElementById('doubt').value.trim();
+ if(!question)return;
+ const result=document.getElementById('response');
+ const button=document.getElementById('sendDoubt');
+ const lesson=courseName()+' Day '+selected+' '+lessons[selected-1].title+'\n'+lessons[selected-1].code+'\nMy draft:\n'+(state.drafts[selected]||'').slice(0,2500);
+ if(!connected)return;
+ button.disabled=true;
+ result.textContent='Thinking…';
+ try{
+  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,lesson})});
+  const data=await res.json();
+  result.textContent=data.answer||data.error||'Try again.';
+ }catch{result.textContent='Connection failed. Try again.';}
+ finally{button.disabled=false;}
+}
+const filename=()=>course+'-day-'+String(selected).padStart(2,'0')+(course==='cpp'?'.cpp':'.py');
+function codeTools(){
+ return `<div class="workbench"><div class="row"><strong>${filename()}</strong><button onclick="useExample()">Use example</button></div>
+ <textarea id="draft" spellcheck="false" placeholder="Write your code here…" oninput="state.drafts[selected]=this.value;save()">${esc(state.drafts[selected]??lessons[selected-1].code)}</textarea>
+ <div class="row"><button class="primary" onclick="openCode()">Save &amp; open in VS Code</button><button onclick="downloadCode()">Download file</button></div>
+ <details id="folderSetup"><summary>Connect a VS Code folder</summary><p>Choose your practice folder and enter its full path from File Explorer. The browser only shares its name. Use the same folder for both.</p>
+ <input id="folderPath" aria-label="Practice folder path" placeholder="D:\\Coding" value="${esc(localStorage.getItem('journey-folder')||'')}">
+ <button onclick="connectFolder()">Choose folder</button><p class="subtle">Use Chrome or Edge on desktop. If folder access is unavailable, download the file and open it in VS Code.</p></details>
+ <div id="fileStatus" role="status"></div>
+ <p class="subtle">After saving in VS Code, return here. <button onclick="readCode()">Load saved file</button></p></div>`;
+}
+function useExample(){
+ const draft=document.getElementById('draft');
+ if(draft.value&&draft.value!==lessons[selected-1].code&&!confirm('Replace this draft with the lesson example?'))return;
+ draft.value=lessons[selected-1].code;state.drafts[selected]=draft.value;save();
+}
+function downloadCode(){
+ const url=URL.createObjectURL(new Blob([document.getElementById('draft').value],{type:'text/plain'}));
+ const a=document.createElement('a');a.download=filename();a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+let directory;
+function folderDB(handle){
+ return new Promise((resolve,reject)=>{
+ const request=indexedDB.open('journey-folders',1);
+ request.onupgradeneeded=()=>request.result.createObjectStore('handles');
+ request.onerror=()=>reject(request.error);
+ request.onsuccess=()=>{
+  const db=request.result;
+  const tx=db.transaction('handles',handle?'readwrite':'readonly');
+  const store=tx.objectStore('handles');
+  const op=handle?store.put(handle,'practice'):store.get('practice');
+  tx.oncomplete=()=>{db.close();resolve(op.result);};
+  tx.onabort=()=>reject(tx.error);
+ };
+ });
+}
+function localPath(){
+ return document.getElementById('folderPath').value.trim().replace(/^"|"$/g,'').replaceAll('\\','/').replace(/\/+$/,'');
+}
+async function connectFolder(){
+ const status=document.getElementById('fileStatus');
+ const path=localPath();
+ if(!window.showDirectoryPicker){status.textContent='Use Download file in this browser.';return;}
+ if(!/^(?:[A-Za-z]:\/|\/)[^/]/.test(path)||path.split('/').includes('..')){status.textContent='Enter the full practice folder path first.';return;}
+ try{
+  const handle=await window.showDirectoryPicker({mode:'readwrite'});
+  if(handle.name!==path.split('/').pop()){status.textContent='Folder name and path differ. Choose the same folder.';return;}
+  directory=handle;localStorage.setItem('journey-folder',path);
+  try{await folderDB(handle);}catch{}
+  status.textContent='Folder connected. Now choose Save & open in VS Code.';
+  document.getElementById('folderSetup').open=false;
+ }catch{status.textContent='Folder access unavailable. You can still download your code.';}
+}
+async function codeFile(write){
+ directory??=await folderDB().catch(()=>null);
+ const path=localPath();
+ if(!directory||path!==localStorage.getItem('journey-folder')||directory.name!==path.split('/').pop()){
+  document.getElementById('folderSetup').open=true;
+  throw Error('Connect your practice folder once, or use Download file.');
+ }
+ if(await directory.requestPermission({mode:'readwrite'})!=='granted')throw Error('Allow access to this folder or download your code.');
+ return directory.getFileHandle(filename(),{create:write});
+}
+async function openCode(){
+ const status=document.getElementById('fileStatus');
+ const code=document.getElementById('draft').value;
+ const target=filename(),path=localPath();
+ try{
+  const file=await codeFile(true);
+  const prior=await (await file.getFile()).text();
+  if(target!==filename()||!status.isConnected)return;
+  if(prior!==code){
+   if(prior&&!confirm('Replace the saved '+target+' with your current draft? Cancel to keep your VS Code changes.'))return;
+   const writable=await file.createWritable();await writable.write(code);await writable.close();
+  }
+  const uri='vscode://file/'+path.replace(/^\//,'').split('/').map(p=>/^[a-z]:$/i.test(p)?p:encodeURIComponent(p)).join('/')+'/'+target;
+  status.innerHTML='Saved. <a href="'+esc(uri)+'">Open '+target+' in VS Code</a>';
+  status.querySelector('a').click();
+ }catch(e){status.textContent=e.message+' Use Download file if needed.';}
+}
+async function readCode(){
+ const status=document.getElementById('fileStatus');
+ try{
+  const file=await (await codeFile(false)).getFile();
+  if(file.size>250000)throw Error('File too large for lesson notes.');
+  const code=await file.text();
+  if(!status.isConnected)return;
+  if(!confirm('Replace your browser draft with the saved file?'))return;
+  document.getElementById('draft').value=code;state.drafts[selected]=code;save();status.textContent='File loaded.';
+ }catch(e){status.textContent=e.message;}
+}
+
+const challenges={
+ python:[
+ ['Print the expression 6 * 7 as text, then print its value on the next line.','6 * 7\n42'],
+ ['Read the length and width of a rectangle and print its area. Try 7 and 4.','28'],
+ ['Read an integer and print Even or Odd. Test zero and a negative number.','0 → Even\n-3 → Odd'],
+ ['Calculate factorial with a loop. Test 0 and 5 without hardcoding the answers.','0 → 1\n5 → 120'],
+ ['Count scores of at least 60 in [40, 65, 75, 60].','3'],
+ ['Write square(n) and call it with -4 and 0.','16 and 0'],
+ ['Split the expression 18 / 3 into two numbers and an operator. Handle a zero divisor.','18 / 3 → 6.0\n18 / 0 → a helpful message'],
+ ['Use a dictionary for Mon 30, Tue 45 and Wed 60. Print the total and number of days with at least 45 minutes.','135 minutes, 2 days'],
+ ['Write two notes to a fresh file on separate lines. Append a third note and count the lines.','3 lines, including the original two'],
+ ['Read a whole number and double it. Catch ValueError for invalid input.','8 → 16\nhello → a helpful message'],
+ ['Create a NumPy array [10, 20, 30]. Multiply every item by 2 and print the new mean.','[20 40 60]\n40.0'],
+ ['Make a pandas table for Mon 30, Tue 45 and Wed 60. Filter above 30 and calculate the remaining average.','Tue, Wed → 52.5'],
+ ['Plot bars for Mon 20, Tue 60 and Wed 40 with axis labels.','Three bars. Tue is tallest. The vertical axis shows minutes.'],
+ ['Load Iris with return_X_y=True. Print the number of examples, features and labels.','150 examples, 4 features, 150 labels'],
+ ['Split Iris using test_size=0.3 and random_state=42. Print the training and test sizes.','105 training, 45 test'],
+ ['Compare predictions [0, 1, 2, 0] with labels [0, 2, 2, 0]. Calculate accuracy in Python.','3 correct out of 4 → 75%']
+ ],
+ cpp:[
+ ['Use cout to print your name and 6 * 7 on separate lines.','Your name, then 42'],
+ ['Print 7 / 2 and 7.0 / 2. Explain the difference.','3 and 3.5'],
+ ['Read two integers and print their sum and remainder. Try 13 and 5.','18 and 3'],
+ ['Use if and else to classify an integer as positive, negative or zero.','-4 → negative, 0 → zero, 4 → positive'],
+ ['Use a loop to multiply the integers from 1 through 5.','120'],
+ ['Add multiplication and division to a switch calculator. Handle division by zero.','6 * 3 → 18, 6 / 0 → a helpful message'],
+ ['Find the maximum of {12, 7, 21, 4} without sorting.','21'],
+ ['Use getline to read "Data Science" and print the length including spaces.','12'],
+ ['Write a function that returns the larger of two integers. Test -8 and -2.','-2'],
+ ['Write a function that swaps two integers by reference. Start with 3 and 9.','The caller sees 9 and 3'],
+ ['Append 8 to vector<int> values{2, 4, 6}. Compute its size and sum.','4 items, sum 20'],
+ ['Build a Counter with private count, add and reset. Add twice, print, then reset and print.','2 then 0'],
+ ['Create two Timer objects with starting minutes 15 and 45. Print the sum of their readings.','60'],
+ ['Override speak in Cat. Call it through an Animal reference.','The Cat implementation runs, for example Meow'],
+ ['Write 20 and 40 to a new text file on separate lines. Read and total them.','60'],
+ ['For marks {39, 40, 80, 36, 99}, calculate the percentage scoring at least 40.','3 of 5 → 60%']
+ ]
+};
+const practiceModes=['Completed','Lecture range','Weak topics'];
+function reviewPlan(){
+ const days=lessons.map((_,i)=>i+1);
+ const completed=days.filter(d=>state.done[d]);
+ const weak=days.filter(d=>state.revision[d]||state.practiceWeak?.[d]);
+ const plan=state.practicePlan??={mode:completed.length?0:1,from:1,to:3};
+ const range=days.filter(d=>d>=plan.from&&d<=plan.to);
+ const chosen=[completed,range,weak][plan.mode];
+ return {completed,weak,plan,chosen};
+}
+function changePlan(field,value){
+ const plan=reviewPlan().plan;
+ plan[field]=Number(value);
+ if(plan.from>plan.to)plan[field==='from'?'to':'from']=Number(value);
+ save();render();
+}
+// Each case returns a practical brief, a numeric test oracle and a hint.
+function scenario(day,n){
+ const a=n+3,b=n%7+2,t=a*b;
+ const cases=course==='python'?[
+ [`A printing shop charges ₹${b} per page. Print the total for ${a} pages using an expression.`,t,'Multiply page count by cost per page.'],
+ [`Build a canteen bill. Read ${a} meals at ₹${b*10} each and add a ₹5 packing fee. Print the final amount.`,t*10+5,'Convert both inputs to integers before multiplying. Add the fee once.'],
+ [`Delivery costs ₹40 below ₹${a*20} and is free otherwise. Use if/else to print the final bill for a cart worth ₹${a*20+(n%3-1)*10}. Also test the exact cutoff.`,a*20+(n%3-1)*10+(n%3===0?40:0),'Only carts strictly below the cutoff pay the fee.'],
+ [`A savings challenge starts at ₹${b}. Add ₹${b} more than the previous day for ${a} days. Use a loop to print the total saved.`,b*a*(a+1)/2,'Accumulate day number times the starting amount, including the last day.'],
+ [`A cafe sold [${a}, ${b}, ${a+9}, 1] cups across four shifts. Sum sales only for shifts selling at least ${a} cups.`,2*a+9+(b>=a?b:0),'Filter first, then add the qualifying counts.'],
+ [`Write fare(km) for a taxi charging ₹30 plus ₹${b} per kilometre. Print the cost of ${a} km.`,30+t,'Return the base fare plus the distance charge.'],
+ [`A billing app accepts "${t} / ${b}" to split a bill. Parse that string and print each share. Handle a zero divisor separately.`,a,'Split on spaces and convert the two operands.'],
+ [`Track study minutes by subject in a dictionary. Python has ${a}, maths has ${b} and AI has 20. Add 10 minutes to Python. Print the total.`,a+b+30,'Update the Python key before summing the values.'],
+ [`Write order totals ${a}, ${b} and 15 to a new file, one per line. Append 5, reopen and print the total.`,a+b+20,'Read each line back as an integer.'],
+ [`A step counter received "${a}", "?", "${b}" and "offline". Catch ValueError and total only valid readings.`,a+b,'Convert one reading at a time inside try.'],
+ [`A sensor recorded [${a}, ${a+3}, ${a+6}]. Use NumPy to subtract a calibration error of ${b} from each value and print the mean.`,a+3-b,'Subtract the offset from the full array.'],
+ [`In pandas, create a sales column [${a}, ${a+2}, ${a+6}]. Filter values strictly above ${a} and print their mean.`,a+4,'Use a boolean mask before calling mean.'],
+ [`Plot weekday orders for Mon ${a}, Tue ${a+9}, Wed ${b}. Label the axes and print the height of the tallest bar.`,a+9,'Compare the three counts.'],
+ [`Load Iris and select the first ${n%140+1} samples. Print the number of feature values in this slice, excluding labels.`,(n%140+1)*4,'Each sample has four measurements.'],
+ [`Split ${a*5} numbered examples into training and testing with test_size=0.2 and random_state=42. Print the training count.`,a*4,'Training keeps four out of five examples.'],
+ [`A spam classifier gets ${a} of ${a+b} emails right. Compute its accuracy as a percentage rounded to the nearest whole number using Python round().`,roundEven(a/(a+b)*100),'Divide correct predictions by total predictions and multiply by 100.']
+ ]:[
+ [`Use cout to print the number of seats in a hall with ${a} rows of ${b} seats.`,t,'Multiply rows by seats per row.'],
+ [`A bakery packs ${t+1} buns into boxes of ${b}. Use integer division to print the number of full boxes.`,a,'Integer division discards the fractional part.'],
+ [`Read ${a*9+1} flyers and ${b} volunteers with cin. Print the number left after equal distribution.`,(a*9+1)%b,'Use the remainder operator.'],
+ [`A store discounts ₹20 on orders of ₹${a*10} or more. For ₹${a*10+(n%3-1)*5}, use if/else to print the amount payable.`,a*10+(n%3-1)*5-(n%3===0?0:20),'Equality qualifies for the discount.'],
+ [`Use a loop to total daily push-ups for ${a} days, starting at 1 and adding 1 each day.`,a*(a+1)/2,'Sum integers from 1 through the final day.'],
+ [`Use switch to charge ₹10 per hour for bike B and ₹30 for car C. Print the parking fee for ${n%2?'B':'C'} for ${a} hours.`,a*(n%2?10:30),'Select a rate and break before the next case.'],
+ [`Find the highest delivery count in the array {${a}, ${b}, ${a+5}, 2} without sorting.`,a+5,'Maintain the best value seen so far.'],
+ [`Use getline to read "Order ${a} ready". Print the number of characters, counting spaces.`,String(a).length+12,'Include both spaces but exclude the newline.'],
+ [`Write a function to return the cheaper courier quote for ₹${a+20} and ₹${a+4}. Print the result.`,a+4,'Return the smaller argument.'],
+ [`A wallet holds ₹${t}. Write a function that debits ₹${b} by reference. Print the updated balance in main.`,t-b,'Pass the balance using int&.'],
+ [`Append ${a} sales to a vector containing 12, 4 and ${b}. Print the sum of all four entries.`,a+b+16,'Use push_back and a loop.'],
+ [`Build a counter with private stock set to ${a}. Add ${b} deliveries and remove two units via methods. Print remaining stock.`,a+b-2,'Expose a getter for private stock.'],
+ [`Create two Timer objects initialized with ${a} and ${b} minutes. Print their combined time in seconds.`,60*(a+b),'Add the readings and multiply by 60.'],
+ [`A base Pass returns ₹${a*10} via virtual price(). StudentPass overrides it to charge half. Print the price through a base reference to a StudentPass.`,a*5,'Virtual dispatch calls the derived method.'],
+ [`Save revenue values ${a}, ${b}, 30 to a fresh text file. Read them back and print total revenue after ₹5 expenses.`,a+b+25,'Close the output stream before reading.'],
+ [`A batch has scores {${a%101}, 40, 38, 62, 81}. Print the percentage passing at 40 or above.`,a%101>=40?80:60,'Count scores of at least 40, then divide by five and multiply by 100.']
+ ];
+ return cases[day-1];
+}
+function roundEven(x){return x%1===.5?2*Math.round(x/2):Math.round(x)}
+
+
+function buildItem(day,kind,turn){
+ const bank=lessons[day-1].quiz;
+ if(kind==='mcq'&&turn<bank.length)return {day,kind,index:turn};
+ const seed=kind==='mcq'?turn-bank.length+51:turn;
+ return {day,kind,seed};
+}
+function questionFor(it){
+ if(it.index!=null)return lessons[it.day-1].quiz[it.index];
+ const [prompt,value,hint]=scenario(it.day,it.seed);
+ const correct=(it.day+it.seed*3)%4;
+ const options=[value,value+1,value+5,value-2].map(String);
+ options.unshift(...options.splice(4-correct));
+ return [prompt+' What number should the program print for the given input?',options,correct,hint];
+}
+function practiceItems(days,counts,offsets){
+ const items=[];
+ for(const kind of ['mcq','code']){
+  const start=offsets[kind]||0;
+  for(let i=0;i<counts[kind];i++){
+   const j=start+i;
+   items.push(buildItem(days[j%days.length],kind,Math.floor(j/days.length)));
+  }
+  offsets[kind]=start+counts[kind];
+ }
+ return items;
+}
+function startPractice(append=false){
+ const {chosen,plan}=reviewPlan();
+ if(!chosen.length)return;
+ const counts={mcq:plan.mcq??chosen.length*3,code:plan.code??chosen.length};
+ if(!counts.mcq&&!counts.code)return;
+ const offsets=state.offsets??={};
+ const seq=offsets[chosen.join(',')]??={};
+ const items=practiceItems(chosen,counts,seq);
+ const prior=append?getSet():[];
+ state.workout=[...prior,...items];
+ save();render();
+ document.getElementById('task'+prior.length)?.scrollIntoView({block:'start'});
+}
+function getSet(){
+ if(!state.workout&&state.practice?.items){
+  state.workout=state.practice.items.flatMap(({day,index,answer,passed,code})=>[
+   {kind:'mcq',day,index,answer},{kind:'code',day,legacy:true,passed,code}]);
+ }
+ return state.workout||[];
+}
+function marked(it){return it.kind==='mcq'?it.answer!==undefined:it.passed!==undefined}
+function passedItem(it){return it.kind==='mcq'?it.answer===questionFor(it)[2]:it.passed}
+function markItem(i,val){
+ const items=getSet(),it=items[i];
+ if(it.kind==='mcq'){
+  if(marked(it))return;
+  it.answer=val;
+ }else it.passed=val;
+ state.attendance[today()]=true;
+ state.practiceWeak??={};
+ const group=items.filter(x=>x.day===it.day);
+ if(group.some(x=>marked(x)&&!passedItem(x)))state.practiceWeak[it.day]=true;
+ else if(group.every(marked))state.practiceWeak[it.day]=false;
+ save();
+ document.getElementById('task'+i).outerHTML=taskCard(it,i);
+ document.getElementById('tally').innerHTML=tally(items);
+ const link=document.querySelectorAll('.taskLinks button')[i];if(link)link.dataset.result=resultFor(it);
+}
+function taskCard(it,i){
+ const done=marked(it),good=done&&passedItem(it);
+ const title=it.kind==='mcq'?'MCQ':'Coding';
+ const label=`<div class="row"><b>${i+1} · ${title}</b><span>Lecture ${it.day}${done?good?' · ✓ Passed':' · Review':''}</span></div>`;
+ let body;
+ if(it.kind==='code'){
+  const [brief,result,hint]=it.legacy?challenges[course][it.day-1]:scenario(it.day,it.seed);
+  body=`<h3>${esc(brief)}</h3><textarea class="reviewCode" aria-label="Solution ${i+1}" placeholder="Write code here or in VS Code" spellcheck="false" oninput="state.workout[${i}].code=this.value;save()">${esc(it.code??'')}</textarea>
+  <details ${done?'open':''}><summary>Check expected output</summary><pre>${esc(result)}</pre><p>${esc(hint||'')} Compare your run in VS Code and rate it yourself.</p>
+  <div class="row"><button onclick="markItem(${i},false)">Need practice</button><button class="primary" onclick="markItem(${i},true)">My output matches</button></div></details>`;
+ }else{
+  const [prompt,options,correct,why]=questionFor(it);
+  body=`<h3>${esc(prompt)}</h3>${it.index!=null?'<details><summary>View lesson example</summary><pre>'+esc(lessons[it.day-1].code)+'</pre></details>':''}
+  <div class="choices">${options.map((o,k)=>`<button class="${done&&k===correct?'right':it.answer===k?'wrong':''}" ${done?'disabled':''} onclick="markItem(${i},${k})">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join('')}</div>
+  ${done?`<p class="feedback ${good?'':'error'}">${good?'Correct!':'Answer · '+esc(options[correct])} ${esc(why)}</p>`:''}`;
+ }
+ return '<article class="taskCard" id="task'+i+'">'+label+body+'</article>';
+}
+function resultFor(it){return marked(it)?passedItem(it)?'good':'retry':'open'}
+function retryMissed(){
+ const items=getSet();
+ const retry=items.map((it,i)=>resultFor(it)==='retry'?i:-1).filter(i=>i>=0);
+ if(!retry.length)return;
+ for(const i of retry){
+  const item=items[i];
+  delete item.answer;delete item.passed;
+ }
+ save();render();
+ document.getElementById('task'+retry[0]).scrollIntoView();
+}
+function shortcuts(items){
+ const index=items.findIndex(it=>!marked(it));
+ const missed=items.filter(it=>resultFor(it)==='retry').length;
+ return '<div class="resumeRow">'+(index>=0?'<button class="primary" onclick="document.getElementById(&quot;task'+index+'&quot;).scrollIntoView()">Resume at question '+(index+1)+'</button>':'')+(missed?'<button onclick="retryMissed()">Retry '+missed+' missed</button>':'')+'</div>';
+}
+function tally(items){
+ const done=items.filter(marked),weak=[...new Set(done.filter(x=>!passedItem(x)).map(x=>x.day))];
+ const score=kind=>{const list=done.filter(x=>x.kind===kind);return list.filter(passedItem).length+' / '+list.length};
+ return `<h2>${done.length===items.length?'Set complete':done.length+' of '+items.length+' answered'}</h2>
+ ${shortcuts(items)}<progress max="${items.length}" value="${done.length}"></progress><p>MCQs correct · ${score('mcq')} &nbsp; Coding passed · ${score('code')}</p>
+ ${weak.length?'<p>Revisit lectures '+weak.join(', ')+'</p>':''}`;
+}
+function revision(){
+ const {completed,weak,plan,chosen}=reviewPlan(),items=getSet();
+ const picker=(label,name)=>`<label>${label} <select onchange="changePlan('${name}',this.value)">${lessons.map((_,i)=>`<option value="${i+1}" ${plan[name]===i+1?'selected':''}>Lecture ${i+1}</option>`).join('')}</select></label>`;
+ const field=(key,label,value)=>`<label>${label}<input type="number" min="0" max="100" step="1" required name="${key}" value="${plan[key]??value}" oninput="editCount(this)"></label>`;
+ const mcq=plan.mcq??chosen.length*3,code=plan.code??chosen.length;
+ return `<div class="reviewLayout"><section class="card setup"><h1>Revision</h1>
+ <p>Build your ${courseName()} practice set.</p>
+ <div class="liquid modes">${practiceModes.map((label,i)=>`<button aria-pressed="${plan.mode===i}" onclick="changePlan('mode',${i})">${label}</button>`).join('')}</div>
+ ${plan.mode===1?`<div class="row range">${picker('From','from')}${picker('To','to')}</div>`:''}
+ <p class="muted">${chosen.length?'Lectures '+chosen.join(', '):plan.mode===0?'Complete a lecture or choose a lecture range.':'Choose a range to practise any topic.'}</p>
+ ${chosen.length?`<form id="builder" onsubmit="event.preventDefault();startPractice(event.submitter.value==='add')">
+ <div class="counts">${field('mcq','MCQs',chosen.length*3)}${field('code','Coding tasks',chosen.length)}</div>
+ <p class="muted">0–100 of each per batch. Add more anytime. Larger sets reuse concepts with different inputs.</p>
+ <button class="primary wide" value="add" ${mcq+code?'':'disabled'}>${items.length?'Add questions':'Start practice'} · <span id="total">${mcq+code}</span></button>
+ ${items.length?'<button class="wide" value="new">Replace current set</button><small>Replacing clears current answers and drafts.</small>':''}</form>`:''}
+ <p>${completed.length} completed · ${weak.length} weak or flagged</p>
+ ${weak.length?'<details><summary>Review weak lessons</summary>'+weak.map(lessonRow).join('')+'</details>':''}</section>
+ <section class="card" id="practicePanel">${items.length?`<div id="tally" aria-live="polite">${tally(items)}</div>
+ <div class="taskLinks">${items.map((it,i)=>`<button data-result="${resultFor(it)}" onclick="document.getElementById('task${i}').scrollIntoView() ">${i+1} · ${it.kind==='code'?'Code':'MCQ'}</button>`).join('')}</div>
+ ${items.map(taskCard).join('')}<button onclick="document.querySelector('.setup').scrollIntoView()">Back to question settings</button>`:
+ '<h2>Real-world coding preview</h2>'+chosen.map(d=>'<div class="taskCard"><b>Lecture '+d+' · '+esc(lessons[d-1].title)+'</b><p>'+esc(scenario(d,0)[0])+'</p></div>').join('')}</section></div>`;
+}
+function editCount(input){
+ const form=input.form;
+ const total=Number(form.elements.mcq.value)+Number(form.elements.code.value);
+ if(input.validity.valid){reviewPlan().plan[input.name]=Number(input.value);save()}
+ document.getElementById('total').textContent=total;
+ form.querySelectorAll('button').forEach(b=>b.disabled=!total||!form.checkValidity());
+}
+
+const sections=['Overview','Lessons','Projects','Revision','Backlog'];
+function sectionName(){
+ if(page==='Home')return 'Overview';
+ if(page==='Revision')return 'Revision';
+ if(page==='Lesson')return 'Lessons';
+ if(page==='Lessons')return filter==='Mini projects'?'Projects':filter==='Backlog'?'Backlog':'Lessons';
+ return '';
+}
+function openSection(name){
+ if(name==='Overview')navigate('Home');
+ else if(name==='Revision')navigate('Revision');
+ else{
+  filter=name==='Projects'?'Mini projects':name==='Backlog'?'Backlog':'All';
+  navigate('Lessons');
+ }
+}
+function sectionBar(){
+ const pending=lessons.filter((_,i)=>backlog(i+1)).length;
+ return `<div class="liquid sections" aria-label="Study sections">${sections.map(name=>`<button aria-pressed="${sectionName()===name}" onclick="openSection('${name}')">${name}${name==='Backlog'&&pending?' ('+pending+')':''}</button>`).join('')}</div>`;
+}
+let lastScreen='';
+const desktopDock=matchMedia('(min-width:700px)');
+function placeDock(){
+ const dock=document.querySelector('.shell aside');
+ const top=document.querySelector('.studioTop');
+ if(!dock||!top)return;
+ const shell=document.querySelector('.shell');
+ const view=top.parentElement,strip=view.querySelector('.sections');
+ if(desktopDock.matches){
+  top.insertBefore(strip,document.getElementById('streakSlot'));
+  view.append(dock);
+ }else{
+  top.after(strip);
+  shell.prepend(dock);
+ }
+}
+desktopDock.addEventListener('change',placeDock);
+function paintStudio(html){
+ const nav=document.getElementById('nav'),view=document.getElementById('view');
+ let stage=view.querySelector?.('#stage');
+ const screen=[course,page,selected,filter].join('/');
+ if(!stage){
+  document.querySelector('.brand').innerHTML=icon('star');
+  nav.innerHTML=rail();
+  view.innerHTML='<div class="studioTop">'+coursePicker()+'<div id="streakSlot"></div></div>'+sectionBar()+'<div id="stage">'+html+'</div>';
+  stage=view.querySelector?.('#stage');
+  if(!stage)return;
+  placeDock();
+ }else{
+  const courseButtons=view.querySelectorAll('.courses button');
+  courseButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(course==='cpp'?1:0))));
+  const pending=lessons.filter((_,i)=>backlog(i+1)).length;
+  view.querySelectorAll('.sections button').forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(sections[i]===sectionName()));
+   if(sections[i]==='Backlog'){const text='Backlog'+(pending?' ('+pending+')':'');if(b.textContent!==text){(b.firstElementChild||b).textContent=text;curveLabel(b)}}
+  });
+  const selector=page==='Revision'?'.modes':'.tabs';
+  const oldTabs=stage.querySelector(selector);
+  if((page==='Lessons'||page==='Revision')&&oldTabs&&lastScreen.split('/')[1]===page){
+   const next=document.createElement('template');
+   next.innerHTML=html;
+   const fresh=next.content.querySelector(selector);
+   if(fresh){
+    [...oldTabs.children].forEach((b,i)=>{
+     const updated=fresh.children[i];
+     b.className=updated.className;
+     if(updated.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',updated.getAttribute('aria-pressed'));
+    });
+    fresh.replaceWith(oldTabs);
+   }
+   stage.replaceChildren(next.content);
+  }else stage.innerHTML=html;
+ }
+ refreshStreak();const currentPage=page==='Lesson'?'Lessons':page;
+ const idx=['Home','Lessons','Attendance','Revision','Settings'].indexOf(currentPage);
+ [...nav.children].forEach((b,i)=>b.classList.toggle('active',idx===i));
+ if(nav.matches)moveLens(nav,'--dock',idx);
+ nav.classList.toggle('inactive',idx<0);
+ document.querySelector('.brand').classList.toggle('teaching',page==='Ask teacher');
+ if(lastScreen!==screen && !motion.matches){
+  const content=page==='Lessons'?stage.querySelector('.card'):stage;
+  content?.getAnimations().forEach(a=>a.cancel());
+  content?.animate([{opacity:.74},{opacity:1}],{duration:205,easing:'ease-out'});
+ }
+ lastScreen=screen;
+}
+// Bend just the real glyphs at each moving rim. Never duplicate a label.
+function curveLabel(button){
+ const label=button.querySelector('span');
+ if(!label||label.children.length)return;
+ const text=label.textContent;
+ button.setAttribute('aria-label',text);
+ label.setAttribute('aria-hidden','true');
+ label.replaceChildren(...Array.from(text,c=>{
+  const glyph=document.createElement('i');
+  glyph.textContent=c===' '?'\u00a0':c;
+  return glyph;
+ }));
+}
+const controls=new WeakMap();
+function moveLens(bar,prop,index){
+ if(!controls.has(bar))controls.set(bar,createLens(bar,prop,index));
+ controls.get(bar)(index);
+}
+function createLens(bar,prop,selected){
+ const buttons=[...bar.querySelectorAll('button')];
+ const clamp=x=>Math.max(0,Math.min(buttons.length-1,x));
+ let pos=clamp(selected),target=pos,speed=0,frame=0,last=0;
+ let tracking=false,drag=null,timer,settle,candidate=-1;
+ // Magnify the content independently of the button hit areas.
+ for(const b of buttons){
+  if(!b.children.length){
+   const label=document.createElement('span');
+   label.className='opticalLabel';label.textContent=b.textContent;b.replaceChildren(label);
+  }
+ }
+ buttons.forEach(curveLabel);
+ bar.classList.add('trackingGlass');
+ function draw(){
+  bar.style.setProperty(prop,pos);
+  const drift=Math.tanh(speed*.075);
+  bar.style.setProperty('--shine',(50-34*drift)+'%');
+  bar.style.setProperty('--swell',2.7*Math.abs(drift)+'px');
+  bar.style.setProperty('--bend',drift*12+'deg');
+  bar.style.setProperty('--roll',drift*3+'deg');
+  buttons.forEach((button,i)=>{
+   const proximity=Math.max(0,1-Math.abs(i-pos));
+   const weight=tracking||selected>=0?proximity*proximity*(3-2*proximity):0;
+   const moving=!motion.matches&&(Math.abs(speed)>.03)&&proximity>0;
+   if(moving||button.dataset.bending){
+    const chars=button.querySelectorAll('span i');
+    chars.forEach((letter,j)=>{
+     const local=(j+.5-chars.length/2)*Math.min(.095,.76/chars.length);
+     const d=i-pos+local;
+     const rim=moving?Math.exp(-Math.pow((Math.abs(d)-.49)/.105,2))*Math.sin(proximity*Math.PI):0;
+     letter.style.transform=rim<.002?'':'translate3d('+(-Math.sign(d)*rim*2.35)+'px,'+(-rim*.85)+'px,0) scale('+(1-.25*rim)+','+(1+.23*rim)+') skewY('+(-Math.sign(d)*rim*10)+'deg)';
+    });
+    if(moving)button.dataset.bending='1';else delete button.dataset.bending;
+   }
+   button.style.setProperty('--zoom',1+weight*.045);
+   button.style.setProperty('--lift','0px');
+  });
+  bar.style.setProperty('--strain',Math.min(Math.abs(speed)*.007,.10,pos*.45,(buttons.length-1-pos)*.45));
+ }
+ function step(t){
+  const dt=last?Math.min(.04,(t-last)/1000):1/60;
+  last=t;
+  // Exact critically damped spring, preserving velocity when direction changes.
+  const k=tracking?34:23,d=pos-target,b=speed+k*d,decay=Math.exp(-k*dt);
+  pos=clamp(target+(d+b*dt)*decay);
+  speed=(speed-k*b*dt)*decay;
+  if(Math.abs(pos-target)<.0004&&Math.abs(speed)<.01){
+   pos=target;frame=last=speed=0;
+  }else frame=requestAnimationFrame(step);
+  draw();
+ }
+ function aim(x){
+  target=clamp(x);
+  if(motion.matches){cancelAnimationFrame(frame);frame=last=speed=0;pos=target;draw()}
+  else if(!frame)frame=requestAnimationFrame(step);
+ }
+ function reset(){
+  clearTimeout(settle);clearTimeout(timer);candidate=-1;tracking=false;drag=null;
+  bar.classList.remove('following');
+  aim(selected);
+ }
+ function follow(e){
+  const first=buttons[0].getBoundingClientRect();
+  const u=(e.clientX-first.left)/first.width-.5;
+  tracking=true;bar.classList.add('following');aim(u);
+  return u;
+ }
+ bar.addEventListener('pointermove',e=>{
+  if(!e.isPrimary)return;
+  if(drag){
+   follow(e);
+   if(!drag.slid&&Math.abs(e.clientX-drag.x)>5){drag.slid=true;bar.setPointerCapture(e.pointerId)}
+   return;
+  }
+  if(e.pointerType!=='mouse'||e.buttons)return;
+  endHover();
+  const u=follow(e),near=Math.round(u);
+  // Leave a neutral band at each boundary so the glass can rest between tabs.
+  const next=Math.abs(u-near)<.4?near:-1;
+  // Settle on the tab centre even with the pointer still inside its edge.
+  clearTimeout(settle);
+  if(buttons[next])settle=setTimeout(()=>{if(tracking&&!drag)aim(next)},135);
+  if(next===candidate)return;
+  clearTimeout(timer);candidate=next;
+  if(next!==selected&&buttons[next])timer=setTimeout(()=>{
+   if(bar.isConnected&&bar.matches(':hover'))buttons[next].click();
+  },185);
+ });
+ bar.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  clearTimeout(settle);clearTimeout(timer);candidate=-1;drag={x:e.clientX};follow(e);
+ });
+ bar.addEventListener('pointerup',e=>{
+  if(!drag||!e.isPrimary)return;
+  const slid=drag.slid;drag=null;
+  if(slid)buttons[clamp(Math.round(follow(e)))].click();
+  reset();
+ });
+ bar.addEventListener('pointerleave',()=>{if(!drag)reset()});
+ bar.addEventListener('lostpointercapture',e=>{if(e.target===bar&&drag)reset()});
+ bar.addEventListener('pointercancel',reset);
+ bar.addEventListener('keydown',reset);
+ bar.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))reset()});
+ draw();
+ return index=>{selected=index;if(!tracking){if(index>=0)aim(index);else draw()}};
+}
+
+function alignGlass(){
+ for(const bar of document.querySelectorAll('.liquid,.courses,.tabs')){
+  const buttons=[...bar.querySelectorAll('button')];
+  const active=buttons.findIndex(b=>b.matches('[aria-pressed="true"],.primary'));
+  bar.style.setProperty('--total',buttons.length);
+  moveLens(bar,'--slot',active);
+  bar.classList.toggle('emptyGlass',active<0);
+  if(active>=0 && bar.scrollWidth>bar.clientWidth){
+   const b=buttons[active];
+   if(b.offsetLeft<bar.scrollLeft||b.offsetLeft+b.offsetWidth>bar.scrollLeft+bar.clientWidth)
+    bar.scrollTo({left:b.offsetLeft+(b.offsetWidth-bar.clientWidth)/2,behavior:motion.matches?'instant':'smooth'});
+  }
+ }
+}
+
+let hoverTimer;
+if(typeof document!=='undefined' && document.body && document.createElement){
+ const sky=document.createElement('div'),rim=document.createElement('div');
+ sky.id='aurora';rim.id='edgeLight';
+ for(const el of [sky,rim]){el.setAttribute('aria-hidden','true');document.body.prepend(el)}
+ let frame=0,x=0,y=0,next=0,off;
+ function pulse(e){
+  if(motion.matches||!e.isPrimary)return;
+  const now=performance.now();
+  if(now>=next||e.type==='pointerdown'){
+   next=now+3800;
+   rim.classList.add('lit');
+   clearTimeout(off);
+   off=setTimeout(()=>rim.classList.remove('lit'),1050);
+  }
+  if(!rim.classList.contains('lit'))return;
+  x=e.clientX;y=e.clientY;
+  if(!frame)frame=requestAnimationFrame(()=>{
+   frame=0;
+   rim.style.setProperty('--x',x+'px');
+   rim.style.setProperty('--y',y+'px');
+  });
+ }
+ for(const type of ['pointermove','pointerdown'])document.addEventListener(type,pulse,{passive:true});
+}
+
+let hovered;
+function endHover(){
+ clearTimeout(hoverTimer);
+ hovered=null;
+}
+document.addEventListener('pointermove',event=>{
+ if(event.buttons||event.pointerType!=='mouse'||event.target.closest('.trackingGlass'))return;
+ const target=event.target.closest('aside button');
+ if(target===hovered)return;
+ endHover();
+ if(!target)return;
+ hovered=target;
+ if(target.matches('[aria-pressed=true],.primary,nav .active') ||
+    (target.matches('.brand')&&page==='Ask teacher') ||
+    (target.matches('.avatar')&&page==='Settings'))return;
+ hoverTimer=setTimeout(()=>{
+  if(target.isConnected&&target.matches(':hover'))target.click();
+ },185);
+});
+document.addEventListener('pointerdown',endHover);
+document.addEventListener('pointerout',event=>{
+ if(!event.relatedTarget)endHover();
+});
+window.addEventListener('blur',endHover);
+const unsent={};
+document.addEventListener('input',event=>{
+ const input=event.target;
+ const id=course+'-'+selected;
+ if(input.matches('#quiz input')){
+  unsent[id]??={};
+  unsent[id][input.name]=input.value;
+ }
+ if(input.matches('#doubt,#question'))unsent[id+'-'+input.id]=input.value;
+});
+function restoreInputs(){
+ const id=course+'-'+selected;
+ for(const input of document.querySelectorAll('#quiz input')){
+  input.checked=unsent[id]?.[input.name]===input.value;
+ }
+ for(const input of document.querySelectorAll('#doubt,#question')){
+  input.value=unsent[id+'-'+input.id]||'';
+ }
+}
+
+function streakData(date=today()){
+ const totals=new Map(),bridged=new Set();
+ for(const lang of ['python','cpp']){
+  try{
+   const data=lang===course?state:JSON.parse(localStorage.getItem(lang+'-journey-v1'));
+   courses[lang].forEach((_,i)=>{
+    const d=data?.done?.[i+1];
+    if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&d<=date&&Number.isFinite(Date.parse(d)))
+     totals.set(d,1+(totals.get(d)||0));
+   });
+  }catch{}
+ }
+ const day=86400000,iso=t=>new Date(t).toISOString().slice(0,10),now=Date.parse(date);
+ let count=0,best=0,used=false,recovery=null,restored=false,last;
+ // Only a closed calendar day can be missed. Never bank extra work in advance.
+ function processDay(t,qty){
+  if(!qty&&t===now)return;
+  if(!qty){
+   if(count&&!used&&!recovery)recovery={base:count,gap:t,end:t+5*day,done:0};
+   count=0;used=false;
+  }else{
+   count++;
+   if(recovery){
+    recovery.done+=qty;
+    const elapsed=(t-recovery.gap)/day;
+    if(recovery.done>=elapsed+1){
+     for(let j=recovery.gap;j<t;j+=day)if(!totals.has(iso(j)))bridged.add(iso(j));
+     count=recovery.base+elapsed+1;used=true;restored=t===now;recovery=null;
+    }
+   }
+   best=Math.max(best,count);
+  }
+  if(recovery&&t>=recovery.end&&t<now)recovery=null;
+ }
+ for(const d of [...new Set([...totals.keys(),date])].sort()){
+  const t=Date.parse(d);
+  if(last!=null)for(let j=last+day;j<t&&(count||recovery);j+=day)processDay(j,0);
+  processDay(t,totals.get(d)||0);last=t;
+ }
+ if(recovery){
+  recovery.left=1+(recovery.end-now)/day;
+  recovery.need=1+(now-recovery.gap)/day-recovery.done;
+  recovery.deadline=iso(recovery.end);
+ }
+ const week=Array.from({length:7},(_,i)=>iso(now+(i-6)*day)).map(d=>[d,totals.has(d),bridged.has(d)]);
+ return {count,best,secured:totals.has(date),week,used,recovery,restored};
+}
+function nextGoal(){
+ const missed=lessons.findIndex((_,i)=>backlog(i+1));
+ if(missed>=0)return missed+1;
+ const next=current();
+ return !state.done[next]?next:lessons.findIndex((_,i)=>!state.done[i+1])+1;
+}
+function streakMarkup(){
+ const {count,secured,best,week,used,recovery:r,restored}=streakData();
+ const next=nextGoal();
+ const heading=r?'Recover your '+r.base+'-day streak':restored?'Streak restored!':secured?'Daily goal complete!':count?'Keep your streak alive':'Start your streak today';
+ const message=r?`Complete <b>${r.need} more lesson${r.need===1?'':'s'} today</b> to catch up now, or reach 6 by ${new Date(r.deadline).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'})}, midnight IST.`:
+ 'Complete a Python or C++ lesson each day by midnight IST. '+(used?'You’ve used this streak’s recovery. Another missed day starts a new streak.':'Miss a day? You get one chance per streak to catch up over the next five days.');
+ return `<details class="streak"><summary aria-label="${count} day streak${r?', recovery available':''}"><svg width="23" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="#f5672b" stroke="none" d="M10 1C12 9 2 10 3 17a9 9 0 0 0 18-2q0-4-4-7 1 4-2 5Q17 5 10 1Z"/><path fill="#ffdb72" stroke="none" d="M12 13c0 4-5 5-4 8a4 4 0 0 0 8-1q0-3-4-7"/></svg>${count} day${count===1?'':'s'}<span> streak</span>${r?' ↻':secured?' ✓':''}</summary>
+ <div class="streakInfo"><b>${heading}</b><p>${message}</p>
+ ${r?`<progress max="6" value="${r.done}"></progress><p>${r.done} of 6 lessons · ${r.left} day${r.left===1?'':'s'} left</p>`:''}
+ <div class="trail">${week.map(([d,ok,credit])=>'<span title="'+d+'" class="'+(ok?'won':credit?'recovered':'')+'">'+(ok?'✓':credit?'↻':d.slice(-2))+'</span>').join('')}</div>
+ <p>Last 7 days · Best streak ${best} · This browser${week.some(w=>w[2])?'<br>↻ Recovered day':''}</p>
+ ${next?`<button class="primary" onclick="openLesson(${next})">${backlog(next)?'Catch up':'Continue'} · ${courseName()} Day ${next}</button>`:`<button onclick="navigate('Revision')">Open revision</button>`}</div></details>`;
+}
+function goalToast(){
+ const s=streakData();
+ if(s.restored)return 'Streak restored! '+s.count+' days.';
+ if(s.recovery)return 'Lesson complete. Finish '+s.recovery.need+' more today to restore your streak.';
+ return 'Daily goal complete! '+s.count+' day streak.';
+}
+
+
+function refreshStreak(){
+ const node=document.getElementById('streakSlot');
+ if(node)node.innerHTML=streakMarkup();
+}
+document.addEventListener('click',event=>{
+ const open=document.querySelector('.streak[open]');
+ if(open&&!open.contains(event.target))open.open=false;
+});
+window.addEventListener('storage',refreshStreak);
+window.addEventListener('focus',refreshStreak);
+if(typeof setInterval==='function'){
+ let previous=today();
+ setInterval(()=>{if(today()!==previous){previous=today();refreshStreak()}},15000);
+}
+
+
+function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+function datePlus(date,n){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+loadCourse();
+let page='Home',selected=current(),filter='All',quizFeedback=null,month=today().slice(0,7),connected=false,busy=false;
+const chats={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{toast('Storage is full or unavailable. Export a backup to keep your progress.');}}
+function toast(msg){document.getElementById('toast').textContent=msg;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>document.getElementById('toast').textContent='',5500);}
+function due(day){return datePlus(state.start,day-state.startDay);}
+function backlog(day){return !state.done[day]&&Boolean(state.skipped[day]||(day>=state.startDay&&due(day)<today()));}
+function checkIn(){state.attendance[today()]=true;save();toast('Today’s study attendance saved.');}
+function navigate(name){page=name;if(name!=='Lessons')filter='All';quizFeedback=null;render();window.scrollTo(0,0);}
+function openLesson(day){selected=day;page='Lesson';quizFeedback=null;render();window.scrollTo(0,0);}
+function status(day){return state.done[day]?'Completed':backlog(day)?'Backlog':day<state.startDay?'Review':'Ready';}
+function lessonRow(day){const l=lessons[day-1];return `<div class="lesson-row"><div class="day">${String(day).padStart(2,'0')}</div><div class="grow"><h3>${esc(l.title)}</h3><p class="muted">${esc(l.topic)} · ${status(day)}${day>=state.startDay?' · Due '+due(day):''}${state.skipped[day]?' · Skipped '+esc(state.skipped[day]):''}</p></div><button onclick="openLesson(${day})">${state.done[day]?'Review':'Open lesson'}</button></div>`;}
+function render(){document.getElementById('date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kolkata'});paintStudio(({Home:home,Lessons:catalog,Lesson:lesson,Attendance:attendance,Revision:revision,'Ask teacher':teacher,Settings:settings}[page])());alignGlass();restoreInputs();if(page==='Lesson')showStep(0);}
+const symbols={
+ Home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',
+ Lessons:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+ Attendance:'M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15L11 17L15 13',
+ Revision:'M3 5V11H9M3 11A9 9 0 1 1 6 19M12 7V12L15 14',
+ 'Ask teacher':'M3 4H21V17H14L9 21V17H3ZM8 10H16M12 7V13',
+ Settings:'M4 7H9M13 7H20M4 17H12M16 17H20M13 7A2 2 0 1 1 9 7A2 2 0 1 1 13 7M16 17A2 2 0 1 1 12 17A2 2 0 1 1 16 17',
+ code:'M7 7 2 12 7 17M17 7 22 12 17 17M14 4 10 20',
+ star:'M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 2V8M16 5H22',
+ chart:'M4 20V13H7V20ZM11 20V8H14V20ZM18 20V3H21V20Z',
+ quiz:'M12 3A9 9 0 1 1 11.99 3M8 12 11 15 16 9',
+ project:'M2 6H10L12 8H22V20H2Z',
+ arrow:'M6 18 18 6M6 6H18V18',
+ plus:'M12 5V19M5 12H19',
+ backlog:'M4 5H20M4 12H16M4 19H11M18 16V20M18 23V23'
+};
+function icon(name){
+ return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+symbols[name]+'"/></svg>';
+}
+function rail(){
+ return ['Home','Lessons','Attendance','Revision','Settings'].map(name=>{
+ const active=page===name||(name==='Lessons'&&page==='Lesson');
+ return `<button aria-label="${name}" class="${active?'active':''}" onclick="filter='All';navigate('${name}')">${icon(name)}<span>${name}</span></button>`;
+ }).join('');
+}
+let chartStart=selected>8?8:0;
+function practiceChart(){
+ const rows=lessons.slice(chartStart,chartStart+8).map((l,i)=>{
+ const d=chartStart+i+1;
+ const count=l.tasks.filter((_,n)=>state.tasks[d+'-'+n]).length;
+ const label='Day '+d+' · '+count+' of '+l.tasks.length+' done';
+ return `<button class="column" onclick="openLesson(${d})" aria-label="${esc(label)}" style="--delay:${i*45}ms">
+ <span class="tip">${count} / ${l.tasks.length} done</span>
+ <span class="bar" style="height:${l.tasks.length*20}%"><i style="height:${count/l.tasks.length*100}%"></i></span>
+ <small>Day ${d}</small></button>`;
+ }).join('');
+ return `<section class="plot glass"><div class="row"><h2><b class="tile">${icon('chart')}</b>Practice</h2><div class="legend">Assigned <i></i> Completed</div>
+ <select aria-label="Practice days" onchange="chartStart=Number(this.value);render()"><option value="0">Days 1–8</option><option value="8" ${chartStart?'selected':''}>Days 9–16</option></select></div>
+ <div class="graph"><div class="scale"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></div>${rows}</div></section>`;
+}
+function metric(label,symbol,amount,suffix,fraction,action){
+ return `<button class="metric glass" data-depth onclick="${action}"><span class="line"><b class="tile">${icon(symbol)}</b>${label}</span>
+ <span class="big">${amount}<small>${suffix}</small></span>
+ <span class="meter">${Array.from({length:8},(_,i)=>'<i style="--fill:'+Math.max(0,Math.min(100,(fraction*8-i)*100))+'%"></i>').join('')}</span></button>`;
+}
+function jump(title,description,symbol,action){
+ return `<button class="jump glass" onclick="${action}"><span class="row"><b class="tile">${icon(symbol)}</b>${icon('arrow')}</span><strong>${title}</strong><small>${description}</small></button>`;
+}
+function home(){
+ const day=current(),completed=Object.keys(state.done).length;
+ const scores=Object.values(state.quizzes);
+ const avg=scores.length?Math.round(scores.reduce((sum,q)=>sum+q.score/q.total,0)*100/scores.length):0;
+ const pending=lessons.filter((_,i)=>backlog(i+1)).length;
+ const review=reviewPlan().weak.length;
+ return `<div class="welcome"><h1>${course==='cpp'?'C++':'Python'} <span>${icon('code')}</span> ${course==='cpp'?'fundamentals':'& AI/ML'}</h1>
+ <div class="actions"><button title="Settings" aria-label="Settings" onclick="navigate('Settings')">${icon('Settings')}</button><button class="primary" onclick="openLesson(${day})">${icon('Lessons')} ${state.done[day]?'Review':'Continue'} Day ${day}</button></div></div>
+ ${scheduleSummary()}<div class="board"><div class="maincol">
+ <div class="metrics">${metric('Lessons','Lessons',completed,' / 16',completed/16,"filter='Completed';navigate('Lessons')")}
+ ${metric('Quiz average','quiz',scores.length?avg+'%':'—',scores.length?'':' No scores',avg/100,"navigate('Revision')")}
+ <div class="mentor" data-depth><div class="portrait"></div><strong>Your AI<br>teacher</strong><button onclick="navigate('Ask teacher')">Ask a question ${icon('Ask teacher')}</button></div></div>
+ ${practiceChart()}</div>
+ <div class="shortcuts"><div class="twins"><button class="glass" onclick="navigate('Attendance')"><b class="tile">${icon('Attendance')}</b>Attendance</button><button class="glass" onclick="filter='Mini projects';navigate('Lessons')"><b class="tile">${icon('project')}</b>Projects</button></div>
+ ${jump('Day '+day,esc(lessons[day-1].title),'code','openLesson('+day+')')}
+ ${jump('Study days · '+Object.keys(state.attendance).length,state.attendance[today()]?'Studied today · View calendar':'Mark today as studied','Attendance',state.attendance[today()]?"navigate('Attendance')":"checkIn();render()")}
+ ${jump('Revision',review?review+' lessons to review':'MCQs and coding practice','Revision',"navigate('Revision')")}
+ ${jump('Backlog',pending?pending+' overdue lessons':'All caught up','backlog',"filter='Backlog';navigate('Lessons')")}
+ </div></div>`;
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function catalog(){return `<h1>Your lessons</h1><p class="muted">Each unfinished lesson moves to Backlog after its scheduled date. Skip today to move it there immediately.</p>${scheduleSummary()}<div class="tabs">${['All','Backlog','Completed','Mini projects'].map(f=>`<button class="${filter===f?'primary':''}" onclick="filter='${f}';render()">${f}</button>`).join('')}</div><section class="card">${lessons.map((l,i)=>({l,day:i+1})).filter(({l,day})=>filter==='All'||filter==='Backlog'&&backlog(day)||filter==='Completed'&&state.done[day]||filter==='Mini projects'&&l.topic==='Mini project').map(({day})=>lessonRow(day)).join('')||'<p>No lessons in this view yet.</p>'}</section>`;}
+function lesson(){const l=lessons[selected-1];return `<div class="row"><button onclick="navigate('Lessons')">All lessons</button><button onclick="document.querySelector('.coach').scrollIntoView({block:'start'});document.getElementById('doubt').focus({preventScroll:true})">${connected?'Lesson assistant':'Ask ChatGPT ↗'}</button>${selected===scheduled()?skipControl():''}</div><p class="eyebrow">DAY ${selected} · ${esc(l.topic).toUpperCase()} · 60–120 MINUTES</p><h1>${esc(l.title)}</h1><div class="grid"><div class="stack"><section class="card"><h2>Understand the idea</h2><p>${esc(l.intro)}</p><pre>${esc(l.code)}</pre><h3>Expected output</h3><pre>${esc(l.output)}</pre>${stepThrough(l)}${(l.lines||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</section><section class="card"><h2>Your coding practice</h2>${l.tasks.map((t,i)=>`<label class="check"><input type="checkbox" ${state.tasks[selected+'-'+i]?'checked':''} onchange="state.tasks['${selected}-${i}']=this.checked;save()"><span>${esc(t)}</span></label>`).join('')}<h3>Code workspace</h3>${codeTools()}</section><section class="card"><h2>Check your understanding</h2><form id="quiz" onsubmit="grade(event)">${l.quiz.map((q,i)=>`<div class="quiz"><b>${i+1}. ${esc(q[0])}</b>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" required> ${esc(o)}</label>`).join('')}${quizFeedback?`<p class="feedback ${quizFeedback.answers[i]===q[2]?'':'error'}">${quizFeedback.answers[i]===q[2]?'Correct':'Review this'} — ${esc(q[3])}</p>`:''}</div>`).join('')}<button class="primary">Submit quiz</button></form>${quizFeedback?`<p role="status"><b>${quizFeedback.score} / ${l.quiz.length} correct.</b> Your latest score is saved. You can try again.</p>`:''}</section></div><div class="stack" style="align-content:start">${hints(l)}<section class="card"><h2>Session progress</h2><p>${state.done[selected]?'Completed on '+state.done[selected]:'Take your time. Complete the practice before marking the lesson done.'}</p><button class="primary wide" onclick="completeLesson()">${state.done[selected]?'Reopen this lesson':'Mark lesson completed'}</button>${selected<lessons.length?'<button class="wide next" onclick="openLesson('+(selected+1)+')">Next lesson · Day '+(selected+1)+'</button>':''}<p class="subtle muted">Completing a lesson also records today’s attendance.</p><label for="note"><h3>What did you learn?</h3></label><textarea id="note" placeholder="One idea, one mistake, one thing to revise…" oninput="state.notes[selected]=this.value;save()">${esc(state.notes[selected]||'')}</textarea><label class="check"><input type="checkbox" ${state.revision[selected]?'checked':''} onchange="state.revision[selected]=this.checked;save()"> Revise this lesson again</label></section></div></div>`;}
+function grade(e){e.preventDefault();const l=lessons[selected-1],form=new FormData(e.target),answers=l.quiz.map((_,i)=>Number(form.get('q'+i)));quizFeedback={answers,score:answers.filter((a,i)=>a===l.quiz[i][2]).length,total:l.quiz.length,date:today()};state.quizzes[selected]=quizFeedback;state.revision[selected]=quizFeedback.score<l.quiz.length;checkIn();save();render();document.getElementById('quiz').scrollIntoView({block:'center'});}
+function completeLesson(){if(state.done[selected]){delete state.done[selected];toast('Lesson reopened. Attendance is kept.');}else{state.done[selected]=today();state.attendance[today()]=true;toast(goalToast());}save();render();}
+function attendance(){const [year,m]=month.split('-').map(Number),days=new Date(Date.UTC(year,m,0)).getUTCDate(),offset=new Date(Date.UTC(year,m-1,1)).getUTCDay();return `<h1>Your study calendar</h1><p class="muted">Attendance records when you studied. Completed lessons record the day you finished them, including backlog.</p><section class="card"><div class="row"><h2>${new Date(month+'-15').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h2><input type="month" aria-label="Calendar month" value="${month}" onchange="month=this.value||today().slice(0,7);render()"><button onclick="checkIn();render()">Mark today as studied</button></div><div class="calendar">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="calhead">${d}</div>`).join('')}${'<div></div>'.repeat(offset)}${Array.from({length:days},(_,i)=>{const d=month+'-'+String(i+1).padStart(2,'0'),count=Object.values(state.done).filter(v=>v===d).length,missed=lessons.findIndex((_,j)=>due(j+1)===d&&backlog(j+1))+1;return `<div class="calday ${missed?'missed':''} ${state.attendance[d]?'attended':''}" title="${d}${state.attendance[d]?' • Studied':''}">${i+1}<small>${missed?'Due '+missed+' ':''}${count?count+' done':state.attendance[d]?'Studied':''}</small></div>`;}).join('')}</div><p class="subtle muted">Blue marks study days. “Done” counts lessons completed that date. Dates use India time.</p></section><section class="card" style="margin-top:22px"><h2>Completion history</h2>${Object.entries(state.done).sort((a,b)=>b[1].localeCompare(a[1])).map(([d,date])=>`<div class="lesson-row"><div class="grow">Day ${d} · ${esc(lessons[d-1].title)}</div><span>${date}</span>${(state.skipped[d]||Number(d)>=state.startDay&&date>due(Number(d)))?'<span class="tag">Backlog cleared</span>':''}</div>`).join('')||'<p>Your completed lessons will appear here.</p>'}</section>`;}
+function teacher(){if(!connected)return `<div class="standaloneCoach"><h1>Personal teacher</h1><select aria-label="Lesson" onchange="selected=Number(this.value);render()">${lessons.map((l,i)=>`<option value="${i+1}" ${selected===i+1?'selected':''}>Day ${i+1} · ${esc(l.title)}</option>`).join('')}</select>${hints(lessons[selected-1])}</div>`;const history=chats[course+selected]||[];return `<h1>Ask your teacher</h1><p class="muted">Hinglish, English, or a mix. Ask one doubt at a time.</p><div class="grid"><section class="card stack"><label>Lesson context <select class="wide" onchange="selected=Number(this.value);render()">${lessons.map((l,i)=>`<option value="${i+1}" ${selected===i+1?'selected':''}>Day ${i+1} · ${esc(l.title)}</option>`).join('')}</select></label><div class="feedback ${connected?'':'error'}">${connected?'OpenAI teacher connected.':'API key connection pending. You can use all lessons, quizzes and trackers now.'}</div><div id="messages" class="stack" aria-live="polite">${history.map(m=>`<div class="message ${m.role==='user'?'user':''}">${esc(m.content)}</div>`).join('')||'<p class="muted">Try “Explain line 4 slowly” or “Give me a hint for this exercise.”</p>'}</div><form onsubmit="ask(event)" class="stack"><label for="question">Your question</label><textarea id="question" maxlength="6000" required placeholder="Mujhe is line ka meaning samjhao…"></textarea><button class="primary" ${busy?'disabled':''}>${busy?'Thinking…':'Send question'}</button></form></section><section class="card" style="align-self:start"><h2>Included with your doubt</h2><p>Day ${selected} · ${esc(lessons[selected-1].title)}</p><p class="subtle muted">The teacher receives this lesson and your saved code attempt. Chat lasts for this browser session.</p><pre>${esc(state.drafts[selected]||lessons[selected-1].code)}</pre><button onclick="openLesson(selected)">Back to lesson</button></section></div>`;}
+async function ask(e){e.preventDefault();if(busy)return;const question=document.getElementById('question').value.trim();if(!question)return;const day=selected,history=chats[course+day]||[];busy=true;history.push({role:'user',content:question});chats[course+day]=history;render();try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,lesson:courseName()+' '+JSON.stringify(lessons[day-1])+'\nStudent attempt: '+(state.drafts[day]||''),history:history.slice(0,-1)}),signal:AbortSignal.timeout(55000)});const result=await response.json();if(!response.ok)throw new Error(result.error||'Teacher unavailable.');history.push({role:'assistant',content:result.answer});}catch(error){history.pop();toast(error.message);if(page==='Ask teacher')document.getElementById('question').value=question;}finally{busy=false;if(page==='Ask teacher'){render();if(!history.length||history.at(-1).role!=='assistant')document.getElementById('question').value=question;}}}
+let installEvent,installed=matchMedia('(display-mode: standalone)').matches;
+function installPanel(){
+ if(installed)return '<strong>Code Studio · Installed</strong>';
+ return '<h2>Install Code Studio</h2>'+(installEvent?'<button class="primary" onclick="installNow()">Install app</button>':'<p>Android Chrome · Open ⋮ → Add to Home screen → Install. On iPhone, use Safari → Share → Add to Home Screen.</p>');
+}
+function updateInstall(){const el=document.getElementById('installation');if(el)el.innerHTML=installPanel()}
+async function installNow(){
+ const p=installEvent;if(!p)return;
+ installEvent=null;
+ try{await p.prompt();await p.userChoice}finally{updateInstall()}
+}
+window.addEventListener('beforeinstallprompt',e=>{installEvent=e;updateInstall()});
+window.addEventListener('appinstalled',()=>{installed=true;installEvent=null;updateInstall()});
+
+function settings(){return `<h1>Your learning preferences</h1><section class="card stack"><h2>Code Studio · Midnight</h2><p>Offline edition. Export a backup before changing devices or files.</p><h2>Study schedule</h2><p class="muted">Plan one lesson per day. Set your starting date and lesson to calculate backlog. Change them anytime if your timetable changes.</p><form onsubmit="event.preventDefault();state.start=document.getElementById('start').value;state.startDay=Number(document.getElementById('startday').value);save();toast('Schedule updated');render()" class="stack"><label>Starting date <input type="date" id="start" value="${state.start}" required></label><label>Starting lesson <select id="startday">${lessons.map((_,i)=>`<option value="${i+1}" ${state.startDay===i+1?'selected':''}>Day ${i+1}</option>`).join('')}</select></label><button class="primary">Save schedule</button></form><h2>${courseName()} progress backup</h2><p>Progress is saved in this browser on this device. Export a backup to move it to another device or keep a copy before clearing browser data.</p><button onclick="exportProgress()">Export progress</button><label>Restore your progress backup <input type="file" accept="application/json" onchange="importProgress(this.files[0])"></label><h2>Teacher connection</h2><p>${connected?'The OpenAI API is connected.':'Ask ChatGPT opens your question and lesson example in a new tab. Check which account is active in ChatGPT. Your notes, saved attempts and progress stay in Code Studio.'}</p></section>`;}
+function exportProgress(){const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=course+'-journey-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function importProgress(file){if(!file)return;try{if(file.size>2000000)throw Error();const data=JSON.parse(await file.text());const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d));if((data.course||'python')!==course)throw Error();data.skipped??={};data.course=course;if(data.version!==1||!validDate(data.start)||!Number.isInteger(data.startDay)||data.startDay<1||data.startDay>lessons.length)throw Error();for(const field of ['done','attendance','quizzes','tasks','notes','drafts','revision'])if(!data[field]||typeof data[field]!=='object'||Array.isArray(data[field]))throw Error();for(const [d,date]of Object.entries(data.done))if(!/^\d+$/.test(d)||Number(d)<1||Number(d)>lessons.length||!validDate(date))throw Error();for(const q of Object.values(data.quizzes))if(!Number.isFinite(q.score)||!Number.isFinite(q.total)||q.total<=0||q.score<0||q.score>q.total)throw Error();if(!confirm('Replace your current progress with this backup?'))return;state=data;save();render();toast('Progress restored.');}catch{toast('This file is not a valid progress backup. Your current progress was kept.');}}
+window.addEventListener('storage',e=>{if(e.key===key){try{const next=JSON.parse(e.newValue);if(next?.version===1){state=next;render();}}catch{}}});
+render();
+</script></body></html>
